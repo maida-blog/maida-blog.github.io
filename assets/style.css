@@ -304,6 +304,7 @@ html[data-theme="dark"] .toc{background:#1E1E17;border-color:#302D24}
 html[data-theme="dark"] .toc h2{color:#9ED3B6}
 html[data-theme="dark"] .toc a{color:#DDD6C6}
 html[data-theme="dark"] .theme-btn{color:#E8E2D4;border-color:#3A362B}
+html[data-theme="dark"] .theme-btn:hover{background:#2A2A20;color:#F3EDE0;border-color:#4A4638}
 html[data-theme="dark"] .menu-btn{color:#E8E2D4;border-color:#3A362B}
 html[data-theme="dark"] .lead,html[data-theme="dark"] .sec-head,html[data-theme="dark"] .art-head{border-color:#2E2B22}
 @media print{
