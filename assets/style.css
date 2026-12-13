@@ -393,3 +393,5 @@ html[data-theme="dark"] .sresults a{color:var(--ink)}
 /* byline + date */
 .art-meta a{color:var(--green)}
 html[data-theme="dark"] .art-meta a{color:var(--green)}
+.sbody .achip{align-self:flex-start}
+.lead-side .sbody{align-items:flex-start}
