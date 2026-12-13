@@ -182,3 +182,24 @@ strong{font-weight:600}
 .fbrand p{font-size:.88rem;color:var(--muted);line-height:1.85;margin:10px 0 0;max-width:34ch}
 .fbot{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans);font-size:.76rem;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+
+/* ===== recipes: cards, tabs, photo slots (added 2026-12-13) ===== */
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.rtab{border:1px solid #E3DCCF;background:#fff;color:#1F4D3F;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;line-height:1}
+.rtab:hover{background:#F3EEE3}
+.rtab[aria-current="page"]{background:#1F4D3F;color:#fff;border-color:#1F4D3F}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:0 0 34px;padding:0;list-style:none}
+.rgrid li{margin:0}
+.rcard{background:#fff;border:1px solid #EAE3D6;border-radius:16px;overflow:hidden;height:100%}
+.rcard>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.rcard>a:hover h3{color:#B4552F}
+.rimg{aspect-ratio:4/3;background:linear-gradient(135deg,#F4EEE3,#E7DFD0);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #EAE3D6}
+.rimg span{border:1px dashed #CDBFA9;color:#8C8271;padding:6px 10px;border-radius:8px;font-size:12.5px}
+.rbody{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.rcard h3{margin:0;font-size:18px;line-height:1.45;color:#1A1A18}
+.rmeta2{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#6B665C;align-items:center}
+.rcuisine{background:#F3EEE3;color:#1F4D3F;border-radius:999px;padding:3px 9px;font-weight:600}
+.rlighter{font-size:13.5px;color:#4A453C;line-height:1.65;margin:0}
+.rphoto{aspect-ratio:16/9;background:linear-gradient(135deg,#F4EEE3,#E7DFD0);border:1px solid #EAE3D6;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:20px 0 24px}
+.rphoto span{border:1px dashed #CDBFA9;color:#8C8271;padding:8px 14px;border-radius:8px;font-size:13px}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}.rbody{padding:12px 14px 16px}}
