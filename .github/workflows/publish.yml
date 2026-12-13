@@ -18,25 +18,42 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check out the queue branch
+        uses: actions/checkout@v4
+        with:
+          ref: drafts
+          path: queue
 
       - name: Publish due drafts
-        run: python3 scripts/publish.py
+        run: python3 scripts/publish.py --drafts-dir=queue/_drafts
 
-      - name: Commit and push
-        id: commit
+      - name: Commit the site
         run: |
+          git config user.name "maida-publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!queue'
+          if git diff --cached --quiet; then
+            echo "Nothing due today."
+          else
+            git commit -m "Publish due drafts: $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Commit the queue
+        run: |
+          cd queue
           git config user.name "maida-publisher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "Nothing due today."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "Queue unchanged."
+          else
+            git commit -m "Mark published: $(date -u +%Y-%m-%d)"
+            git push
           fi
-          git commit -m "Publish due drafts: $(date -u +%Y-%m-%d)"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Open an issue when publishing fails
         if: failure()
@@ -50,5 +67,5 @@ jobs:
 
 Run: $RUN_URL
 
-Fix the draft that broke it, then run the workflow by hand from the Actions tab (Publish due drafts -> Run workflow)." \
+Fix the draft that broke it, then run the workflow by hand from the Actions tab." \
             || echo "could not open issue"
