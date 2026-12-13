@@ -333,6 +333,6 @@ html[data-theme="dark"] .lead,html[data-theme="dark"] .sec-head,html[data-theme=
   .catbar .wrap{padding-inline:20px}
   .catlist{scroll-padding-inline:20px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
   .catlist li{scroll-snap-align:start}
-  .catbar .catlist a{font-size:15px;padding:9px 8px}
+  .catbar .catlist a{font-size:14px;padding:9px 6px;letter-spacing:0}
   .catbar .catlist{padding-inline-end:40px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 44px);mask-image:linear-gradient(to right,transparent 0,#000 44px)}
 }
