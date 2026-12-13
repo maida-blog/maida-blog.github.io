@@ -1,0 +1,43 @@
+# سجل الصور — Image credits
+
+كل صورة في هذا الموقع من Pexels، بموجب ترخيص Pexels الذي يسمح بالاستخدام التجاري دون مقابل ولا يفرض الإسناد. هذا الملف يسجّل المصدر لكل صورة حتى تبقى الحقوق قابلة للتدقيق.
+
+All photographs on this site come from Pexels under the Pexels License: free for commercial use, no attribution required. The credit line under each image and this file keep the source auditable.
+
+The home page uses the article photographs; it has no separate hero image.
+
+| File | Photographer | Source | License |
+|---|---|---|---|
+| `assets/articles/banana-raises-blood-pressure.jpg` | Gustavodenuncio | https://www.pexels.com/photo/31558745/ | Pexels License |
+| `assets/articles/cinnamon-lowers-blood-sugar.jpg` | Qwirkiandco | https://www.pexels.com/photo/14381804/ | Pexels License |
+| `assets/articles/coffee-in-pregnancy.jpg` | Yankrukov | https://www.pexels.com/photo/7156581/ | Pexels License |
+| `assets/articles/coffee-raises-blood-pressure.jpg` | Shyam Mishra | https://www.pexels.com/photo/13523793/ | Pexels License |
+| `assets/articles/dates-raise-blood-sugar.jpg` | Radwanmenzer | https://www.pexels.com/photo/17877978/ | Pexels License |
+| `assets/articles/eggs-raise-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4110225/ | Pexels License |
+| `assets/articles/honey-in-pregnancy.jpg` | Cgxl Media | https://www.pexels.com/photo/30969035/ | Pexels License |
+| `assets/articles/honey-raises-blood-sugar.jpg` | Ekaterinabelinskaya | https://www.pexels.com/photo/4921856/ | Pexels License |
+| `assets/articles/iron-causes-constipation.jpg` | Enginakyurt | https://www.pexels.com/photo/38571502/ | Pexels License |
+| `assets/articles/late-night-eating-weight.jpg` | Introspectivedsgn | https://www.pexels.com/photo/12973615/ | Pexels License |
+| `assets/articles/licorice-raises-blood-pressure.jpg` | Skylar Kang | https://www.pexels.com/photo/6046851/ | Pexels License |
+| `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
+| `assets/articles/milk-raises-blood-sugar.jpg` | Engin Akyurt | https://www.pexels.com/photo/1435706/ | Pexels License |
+| `assets/articles/oats-raise-blood-sugar.jpg` | Alexeydemidov | https://www.pexels.com/photo/10877314/ | Pexels License |
+| `assets/articles/rice-raises-blood-sugar.jpg` | Rakhmatsuwandi | https://www.pexels.com/photo/36982101/ | Pexels License |
+| `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
+| `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
+| `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
+| `assets/articles/vitamin-c-iron-absorption.jpg` | Georgemorina | https://www.pexels.com/photo/38044473/ | Pexels License |
+| `assets/articles/warm-water-weight-loss.jpg` | Nur Tok | https://www.pexels.com/photo/28636802/ | Pexels License |
+| `assets/recipes/baked-apple-cinnamon.jpg` | Dinara Ashurova | https://www.pexels.com/photo/39886178/ | Pexels License |
+| `assets/recipes/chicken-tagine.jpg` | George Piskov | https://www.pexels.com/photo/35509025/ | Pexels License |
+| `assets/recipes/couscous-vegetables.jpg` | Alinaskazka | https://www.pexels.com/photo/21625301/ | Pexels License |
+| `assets/recipes/grilled-fish-lemon.jpg` | Alexeydemidov | https://www.pexels.com/photo/10917524/ | Pexels License |
+| `assets/recipes/hummus-tahini.jpg` | Nadin Sh | https://www.pexels.com/photo/18674114/ | Pexels License |
+| `assets/recipes/lentil-lemon-salad.jpg` | Makafood | https://www.pexels.com/photo/8934919/ | Pexels License |
+| `assets/recipes/oat-apple-cinnamon.jpg` | Pretty_Flavours | https://www.pexels.com/photo/4382900/ | Pexels License |
+| `assets/recipes/quinoa-chickpea-salad.jpg` | Jdgromov | https://www.pexels.com/photo/4768994/ | Pexels License |
+| `assets/recipes/shakshuka.jpg` | Oleksandr Plakhota | https://www.pexels.com/photo/30892286/ | Pexels License |
+| `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
+| `assets/recipes/vegetable-soup-oats.jpg` | Farhad | https://www.pexels.com/photo/8738017/ | Pexels License |
+
+Pexels License: https://www.pexels.com/license/
