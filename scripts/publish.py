@@ -121,8 +121,11 @@ def update_home(meta, slug, day, daytxt):
             % (slug, meta.get("image", "assets/og-default.png"), esc(meta["title"]),
                esc(meta.get("category", "")), esc(meta["title"]), day, daytxt))
     s = s.replace('<ul class="agrid">', '<ul class="agrid">' + card, 1)
-    n = len(re.findall(r'class="acard"', s))
-    s = re.sub(r'<span class="count">[^<]*</span>', '<span class="count">%d مقالاً</span>' % n, s, count=1)
+    skip = {"index.html", "404.html", "about.html", "contact.html", "privacy.html",
+            "author.html", "articles.html"}
+    total = len([f for f in os.listdir(ROOT) if f.endswith(".html") and f not in skip
+                 and not f.startswith(("category-", "recipe", "recipes"))])
+    s = re.sub(r'<span class="count">[^<]*</span>', '<span class="count">%d مقالاً</span>' % total, s, count=1)
     open(p, "w", encoding="utf-8").write(s)
 
 
