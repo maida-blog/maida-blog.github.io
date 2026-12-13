@@ -9,8 +9,8 @@ fails loudly and nothing is committed.
 import datetime, json, os, re, shutil, sys, zoneinfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DRAFTS = os.path.join(ROOT, "_drafts")
-DONE = os.path.join(ROOT, "_published")
+DRAFTS = os.path.join(ROOT, "_drafts")  # overridden by --drafts-dir
+DONE = os.path.join(ROOT, "_published")  # kept inside the queue checkout
 TEMPLATE = os.path.join(ROOT, "_templates", "article.html")
 SITE = "https://maida-blog.github.io"
 TZ = zoneinfo.ZoneInfo("Africa/Casablanca")
@@ -133,6 +133,11 @@ def main():
     for a in sys.argv:
         if a.startswith("--slug="):
             only = a.split("=", 1)[1]
+    global DRAFTS, DONE
+    for a in sys.argv:
+        if a.startswith("--drafts-dir="):
+            DRAFTS = os.path.abspath(a.split("=", 1)[1])
+            DONE = os.path.join(os.path.dirname(DRAFTS), "_published")
     os.makedirs(DONE, exist_ok=True)
     published = []
     for name in sorted(os.listdir(DRAFTS)):
