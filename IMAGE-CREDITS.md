@@ -4,24 +4,22 @@
 
 All photographs on this site come from Pexels under the Pexels License: free for commercial use, no attribution required. The credit line under each image and this file keep the source auditable.
 
-The home page uses the article photographs; it has no separate hero image.
-
 | File | Photographer | Source | License |
 |---|---|---|---|
-| `assets/articles/banana-raises-blood-pressure.jpg` | Gustavodenuncio | https://www.pexels.com/photo/31558745/ | Pexels License |
+| `assets/articles/banana-raises-blood-pressure.jpg` | Ata Alikate | https://www.pexels.com/photo/32857517/ | Pexels License |
 | `assets/articles/cinnamon-lowers-blood-sugar.jpg` | Qwirkiandco | https://www.pexels.com/photo/14381804/ | Pexels License |
 | `assets/articles/coffee-in-pregnancy.jpg` | Yankrukov | https://www.pexels.com/photo/7156581/ | Pexels License |
 | `assets/articles/coffee-raises-blood-pressure.jpg` | Shyam Mishra | https://www.pexels.com/photo/13523793/ | Pexels License |
-| `assets/articles/dates-raise-blood-sugar.jpg` | Radwanmenzer | https://www.pexels.com/photo/17877978/ | Pexels License |
+| `assets/articles/dates-raise-blood-sugar.jpg` | Valeriya | https://www.pexels.com/photo/15913420/ | Pexels License |
 | `assets/articles/eggs-raise-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4110225/ | Pexels License |
 | `assets/articles/honey-in-pregnancy.jpg` | Cgxl Media | https://www.pexels.com/photo/30969035/ | Pexels License |
-| `assets/articles/honey-raises-blood-sugar.jpg` | Ekaterinabelinskaya | https://www.pexels.com/photo/4921856/ | Pexels License |
+| `assets/articles/honey-raises-blood-sugar.jpg` | Ekaterina Belinskaya | https://www.pexels.com/photo/4921856/ | Pexels License |
 | `assets/articles/iron-causes-constipation.jpg` | Enginakyurt | https://www.pexels.com/photo/38571502/ | Pexels License |
 | `assets/articles/late-night-eating-weight.jpg` | Introspectivedsgn | https://www.pexels.com/photo/12973615/ | Pexels License |
 | `assets/articles/licorice-raises-blood-pressure.jpg` | Skylar Kang | https://www.pexels.com/photo/6046851/ | Pexels License |
 | `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
 | `assets/articles/milk-raises-blood-sugar.jpg` | Engin Akyurt | https://www.pexels.com/photo/1435706/ | Pexels License |
-| `assets/articles/oats-raise-blood-sugar.jpg` | Alexeydemidov | https://www.pexels.com/photo/10877314/ | Pexels License |
+| `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
 | `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
@@ -30,7 +28,6 @@ The home page uses the article photographs; it has no separate hero image.
 | `assets/articles/warm-water-weight-loss.jpg` | Nur Tok | https://www.pexels.com/photo/28636802/ | Pexels License |
 | `assets/recipes/baked-apple-cinnamon.jpg` | Dinara Ashurova | https://www.pexels.com/photo/39886178/ | Pexels License |
 | `assets/recipes/chicken-tagine.jpg` | Sateesh Polkam | https://www.pexels.com/photo/18496584/ | Pexels License |
-| `assets/recipes/couscous-vegetables.jpg` | Alinaskazka | https://www.pexels.com/photo/21625301/ | Pexels License |
 | `assets/recipes/grilled-fish-lemon.jpg` | Alexeydemidov | https://www.pexels.com/photo/10917524/ | Pexels License |
 | `assets/recipes/hummus-tahini.jpg` | Nadin Sh | https://www.pexels.com/photo/18674114/ | Pexels License |
 | `assets/recipes/lentil-lemon-salad.jpg` | Makafood | https://www.pexels.com/photo/8934919/ | Pexels License |
