@@ -61,11 +61,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue create \
-            --title "Publishing failed on $(date -u +%F)" \
-            --body "The daily publish job failed, so nothing was published today. No page was half-published: the job stops before the commit step.
-
-Run: $RUN_URL
-
-Fix the draft that broke it, then run the workflow by hand from the Actions tab." \
-            || echo "could not open issue"
+          gh issue create --title "Publishing failed on $(date -u +%F)" --body "The daily publish job failed, so nothing was published today. No page was half-published: the job stops before the commit step. Run: $RUN_URL" || echo "could not open issue"
