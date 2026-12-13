@@ -1,0 +1,7 @@
+# Keep the working folders out of the published site.
+exclude:
+  - _drafts
+  - _published
+  - _templates
+  - scripts
+  - .github
