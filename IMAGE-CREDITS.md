@@ -29,7 +29,7 @@ The home page uses the article photographs; it has no separate hero image.
 | `assets/articles/vitamin-c-iron-absorption.jpg` | Georgemorina | https://www.pexels.com/photo/38044473/ | Pexels License |
 | `assets/articles/warm-water-weight-loss.jpg` | Nur Tok | https://www.pexels.com/photo/28636802/ | Pexels License |
 | `assets/recipes/baked-apple-cinnamon.jpg` | Dinara Ashurova | https://www.pexels.com/photo/39886178/ | Pexels License |
-| `assets/recipes/chicken-tagine.jpg` | George Piskov | https://www.pexels.com/photo/35509025/ | Pexels License |
+| `assets/recipes/chicken-tagine.jpg` | Sateesh Polkam | https://www.pexels.com/photo/18496584/ | Pexels License |
 | `assets/recipes/couscous-vegetables.jpg` | Alinaskazka | https://www.pexels.com/photo/21625301/ | Pexels License |
 | `assets/recipes/grilled-fish-lemon.jpg` | Alexeydemidov | https://www.pexels.com/photo/10917524/ | Pexels License |
 | `assets/recipes/hummus-tahini.jpg` | Nadin Sh | https://www.pexels.com/photo/18674114/ | Pexels License |
