@@ -33,7 +33,8 @@
       <a href="privacy.html">الخصوصية</a>
     </nav>
   </div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="القائمة"><span aria-hidden="true">&#9776;</span></button>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false"><span aria-hidden="true">&#9789;</span></button>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="القائمة"><span aria-hidden="true">&#9776;</span></button>
 </header>
 <nav class="catbar" aria-label="التصنيفات">
   <div class="wrap"><ul class="catlist"><li><a href="category-sugar.html">السكر والدم</a></li><li><a href="category-pressure.html">الضغط والقلب</a></li><li><a href="category-pregnancy.html" aria-current="page">الحمل</a></li><li><a href="category-iron.html">الحديد</a></li><li><a href="category-weight.html">الوزن</a></li><li><a href="recipes.html">وصفات</a></li></ul></div>
@@ -118,23 +119,29 @@
     </div>
   </div>
 </footer>
+
 <script>
 (function(){
+  var root=document.documentElement, KEY='maida-theme';
+  function apply(t){root.setAttribute('data-theme',t);var b=document.getElementById('themeBtn');if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.setAttribute('aria-label',t==='dark'?'الوضع النهاري':'الوضع الليلي');}}
+  var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+  var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  apply(saved||sys);
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.addEventListener('click',function(){var cur=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(cur);try{localStorage.setItem(KEY,cur);}catch(e){}});
   var b=document.getElementById('menuBtn'), p=document.getElementById('menuPanel'), c=document.getElementById('menuClose'), s=document.getElementById('menuSearch'), l=document.getElementById('menuList');
-  if(!b||!p) return;
-  function open(){p.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');if(s)s.focus();}
-  function close(){p.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');b.focus();}
-  b.addEventListener('click',open);
-  if(c)c.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close();});
-  p.addEventListener('click',function(e){if(e.target===p)close();});
-  if(s&&l)s.addEventListener('input',function(){
-    var q=s.value.trim();
-    l.querySelectorAll('li').forEach(function(li){
-      var t=li.textContent||'';
-      li.style.display=(!q||t.indexOf(q)>-1)?'':'none';
+  if(b&&p){
+    var open=function(){p.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');if(s)s.focus();};
+    var close=function(){p.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');b.focus();};
+    b.addEventListener('click',open);
+    if(c)c.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close();});
+    p.addEventListener('click',function(e){if(e.target===p)close();});
+    if(s&&l)s.addEventListener('input',function(){
+      var q=s.value.trim();
+      l.querySelectorAll('li').forEach(function(li){li.style.display=(!q||(li.textContent||'').indexOf(q)>-1)?'':'none';});
     });
-  });
+  }
 })();
 </script>
 </body>
