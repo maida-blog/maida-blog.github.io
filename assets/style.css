@@ -348,3 +348,11 @@ html[data-theme="dark"] .src-url{color:var(--clay)}
 html[data-theme="dark"] .art-meta span,html[data-theme="dark"] .art-meta{color:var(--muted)}
 html[data-theme="dark"] .kicker{color:var(--clay)}
 html[data-theme="dark"] .imgcredit{color:var(--muted)}
+
+/* ===== category page fixes (2026-12-13) ===== */
+.row .r-title{color:var(--ink)}
+.page{padding-top:clamp(14px,3vw,30px)}
+.crumb{margin-bottom:16px}
+.page .dek,.page p.dek{max-width:56ch;color:var(--ink-2)}
+html[data-theme="dark"] .page .dek,html[data-theme="dark"] .page p.dek{color:var(--ink-2)}
+html[data-theme="dark"] .crumb,html[data-theme="dark"] .crumb a{color:var(--muted)}
