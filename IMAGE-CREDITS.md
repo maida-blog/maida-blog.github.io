@@ -22,7 +22,7 @@ The home page uses the article photographs; it has no separate hero image.
 | `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
 | `assets/articles/milk-raises-blood-sugar.jpg` | Engin Akyurt | https://www.pexels.com/photo/1435706/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Alexeydemidov | https://www.pexels.com/photo/10877314/ | Pexels License |
-| `assets/articles/rice-raises-blood-sugar.jpg` | Rakhmatsuwandi | https://www.pexels.com/photo/36982101/ | Pexels License |
+| `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
 | `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
 | `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
