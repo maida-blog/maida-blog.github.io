@@ -356,3 +356,40 @@ html[data-theme="dark"] .imgcredit{color:var(--muted)}
 .page .dek,.page p.dek{max-width:56ch;color:var(--ink-2)}
 html[data-theme="dark"] .page .dek,html[data-theme="dark"] .page p.dek{color:var(--ink-2)}
 html[data-theme="dark"] .crumb,html[data-theme="dark"] .crumb a{color:var(--muted)}
+
+/* ===== audit fixes (2026-12-14) ===== */
+/* header: keep logo, nav and toggle on one row */
+.site-head{display:flex;align-items:center;gap:6px;padding-inline-end:clamp(10px,2.5vw,24px)}
+.site-head .wrap{flex:1 1 auto;min-width:0}
+.site-head .nav{white-space:nowrap;overflow:visible}
+.theme-btn,.menu-btn{flex:0 0 auto}
+/* trust block: readable in both themes */
+.trust{background:var(--green);color:#F4EFE6}
+.trust h2,.trust h3{color:#fff}
+.trust p{color:#DCE6DF}
+.trust a{color:#fff}
+html[data-theme="dark"] .trust{background:#1E1E17;border:1px solid #302D24}
+html[data-theme="dark"] .trust h2,html[data-theme="dark"] .trust h3{color:var(--ink)}
+html[data-theme="dark"] .trust p{color:var(--ink-2)}
+html[data-theme="dark"] .trust a{color:var(--green)}
+/* home masthead */
+.masthead{padding:clamp(14px,2.6vw,24px) 0 4px}
+.masthead h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;margin:0}
+.mast-tag{font-family:var(--sans);font-size:.92rem;color:var(--clay);font-weight:600;margin:5px 0 7px}
+.mast-line{max-width:64ch;margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.75}
+.lead-main h2.lead-h1{font-size:30px;line-height:1.35;margin:10px 0 8px}
+@media(max-width:760px){.lead-main h2.lead-h1{font-size:23px}.masthead h1{font-size:1.5rem}.mast-line{font-size:.94rem}}
+/* search results */
+.sresults{list-style:none;margin:10px 0 0;padding:0;max-height:58vh;overflow:auto}
+.sresults li{border-bottom:1px solid var(--line)}
+.sresults a{display:block;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.sresults .sr-c{display:block;font-family:var(--sans);font-size:.72rem;color:var(--clay);font-weight:600;margin-bottom:3px}
+.sresults .sr-t{display:block;font-family:var(--sans);font-weight:600;font-size:.98rem;line-height:1.5}
+.sresults .sr-d{display:block;font-size:.86rem;color:var(--muted);line-height:1.7;margin-top:3px}
+.sempty{padding:14px 2px;color:var(--ink-2);font-size:.92rem;line-height:1.8}
+.sempty b{display:block;margin-bottom:6px;color:var(--ink)}
+.sempty a{color:var(--green)}
+html[data-theme="dark"] .sresults a{color:var(--ink)}
+/* byline + date */
+.art-meta a{color:var(--green)}
+html[data-theme="dark"] .art-meta a{color:var(--green)}
