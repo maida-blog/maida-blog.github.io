@@ -205,3 +205,29 @@ strong{font-weight:600}
 @media (max-width:520px){.rgrid{grid-template-columns:1fr}.rbody{padding:12px 14px 16px}}
 img.rimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid #EAE3D6}
 img.rphoto{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #EAE3D6;display:block;margin:20px 0 24px}
+
+/* ===== category bar, mobile menu, article banner (added 2026-12-13) ===== */
+.catbar{background:#F7F2E8;border-bottom:1px solid #EAE3D6}
+.catbar .wrap{display:flex;align-items:center}
+.catlist{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.catlist::-webkit-scrollbar{display:none}
+.catlist a{display:inline-block;padding:10px 12px;font-size:14px;color:#3A332B;text-decoration:none;border-bottom:2px solid transparent;font-weight:500}
+.catlist a:hover{color:#1F4D3F;background:#F1EADC}
+.catlist a[aria-current="page"]{color:#1F4D3F;font-weight:700;border-bottom-color:#B4552F}
+.menu-btn{display:none;background:none;border:1px solid #E3DCCF;border-radius:10px;width:40px;height:40px;font-size:20px;line-height:1;color:#1F4D3F;cursor:pointer}
+.menu-panel{position:fixed;inset:0;background:rgba(26,26,24,.45);z-index:60;display:flex;justify-content:flex-end}
+.menu-panel[hidden]{display:none}
+.menu-inner{background:#FBF8F2;width:min(92vw,380px);height:100%;overflow-y:auto;padding:18px 18px 40px;box-shadow:-8px 0 24px rgba(0,0,0,.12)}
+.menu-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.menu-search{flex:1;padding:11px 12px;border:1px solid #E3DCCF;border-radius:10px;background:#fff;font:inherit;font-size:15px}
+.menu-close{background:none;border:1px solid #E3DCCF;border-radius:10px;width:40px;height:40px;font-size:22px;line-height:1;color:#3A332B;cursor:pointer}
+.menu-list{list-style:none;margin:6px 0 0;padding:0}
+.menu-list>li{border-bottom:1px solid #EAE3D6}
+.menu-list>li:last-child{border-bottom:0}
+.menu-list a{display:block;padding:15px 4px;color:#1A1A18;text-decoration:none;font-size:17px;font-weight:600}
+.menu-list a:hover{color:#B4552F}
+.menu-list .sub{list-style:none;margin:0 0 8px;padding:0 12px 0 0;border-right:2px solid #EAE3D6}
+.menu-list .sub a{font-size:15px;font-weight:400;padding:11px 4px;color:#4A453C}
+body.menu-open{overflow:hidden}
+.art-banner{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #EAE3D6;display:block;margin:22px 0 6px}
+@media (max-width:760px){.menu-btn{display:inline-flex;align-items:center;justify-content:center}.site-head .nav{display:none}.catlist a{font-size:13.5px;padding:9px 10px}}
