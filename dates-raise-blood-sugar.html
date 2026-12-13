@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#1F4D3F">
 <link rel="preload" href="assets/fonts/naskh-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "هل التمر يرفع السكر؟", "description": "نعم يرفع السكر، لكن مؤشره الجلايسيمي منخفض (46-55). ماذا وجدت دراسة على مرضى السكري، وكم حبة يمكن أن تأكل.", "inLanguage": "ar", "image": ["https://maida-blog.github.io/assets/og/dates-raise-blood-sugar.jpg"], "author": {"@type": "Organization", "name": "مائدة", "url": "https://maida-blog.github.io"}, "publisher": {"@type": "Organization", "name": "مائدة", "url": "https://maida-blog.github.io"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://maida-blog.github.io/dates-raise-blood-sugar.html"}, "about": {"@type": "Thing", "name": "السكر والدم"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://maida-blog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "السكر والدم", "item": "https://maida-blog.github.io/category-sugar.html"}, {"@type": "ListItem", "position": 3, "name": "هل التمر يرفع السكر؟"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "هل التمر يرفع السكر؟", "description": "نعم يرفع السكر، لكن مؤشره الجلايسيمي منخفض (46-55). ماذا وجدت دراسة على مرضى السكري، وكم حبة يمكن أن تأكل.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "ar", "image": ["https://maida-blog.github.io/assets/og/dates-raise-blood-sugar.jpg"], "author": {"@type": "Person", "name": "بنال", "url": "https://maida-blog.github.io/author.html"}, "publisher": {"@type": "Organization", "name": "مائدة", "url": "https://maida-blog.github.io"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://maida-blog.github.io/dates-raise-blood-sugar.html"}, "about": {"@type": "Thing", "name": "السكر والدم"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://maida-blog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "السكر والدم", "item": "https://maida-blog.github.io/category-sugar.html"}, {"@type": "ListItem", "position": 3, "name": "هل التمر يرفع السكر؟"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -47,7 +47,7 @@
     </div>
     <ul class="menu-list" id="menuList">
       <li><a href="index.html">الرئيسية</a></li>
-      <li><a href="index.html">المقالات</a>
+      <li><a href="articles.html">المقالات</a>
         <ul class="sub">
           <li><a href="category-sugar.html">السكر والدم</a></li>
           <li><a href="category-pressure.html">الضغط والقلب</a></li>
@@ -78,6 +78,8 @@
       <h1>هل التمر يرفع السكر؟</h1>
       <p class="dek">التمر حلو بطبيعته، لكن الحلاوة وحدها لا تحدد ما يحدث لسكر الدم. المؤشر الجلايسيمي والكمية هما المفتاح.</p>
       <div class="art-meta">
+        <a href="author.html" rel="author">بنال</a><span class="dot"></span>
+        <time datetime="2026-12-13">13 ديسمبر 2026</time><span class="dot"></span>
         <span>قراءة في 5 دقائق</span><span class="dot"></span>
         <span>مصادر موثوقة في نهاية المقال</span>
       </div>
@@ -175,6 +177,7 @@
         <h3>الموقع</h3>
         <ul>
           <li><a href="about.html">عن الموقع ومنهجنا</a></li>
+          <li><a href="author.html">عن الكاتب</a></li>
           <li><a href="contact.html">اتصل بنا</a></li>
           <li><a href="privacy.html">سياسة الخصوصية</a></li>
           <li><a href="sitemap.xml">خريطة الموقع</a></li>
@@ -205,12 +208,9 @@
     if(c)c.addEventListener('click',close);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close();});
     p.addEventListener('click',function(e){if(e.target===p)close();});
-    if(s&&l)s.addEventListener('input',function(){
-      var q=s.value.trim();
-      l.querySelectorAll('li').forEach(function(li){li.style.display=(!q||(li.textContent||'').indexOf(q)>-1)?'':'none';});
-    });
   }
 })();
 </script>
+<script src="assets/search-index.js" defer></script>
 </body>
 </html>
