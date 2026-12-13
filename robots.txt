@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maida-blog.github.io/sitemap.xml
