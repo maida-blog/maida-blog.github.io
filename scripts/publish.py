@@ -144,6 +144,8 @@ def main():
         if not name.endswith(".md"):
             continue
         path = os.path.join(DRAFTS, name)
+        if name.lower() in ("readme.md", "index.md"):
+            continue
         meta, body = parse(path)
         if only and meta.get("slug") != only:
             continue
