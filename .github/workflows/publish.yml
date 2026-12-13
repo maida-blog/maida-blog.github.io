@@ -1,0 +1,54 @@
+name: Publish due drafts
+
+on:
+  schedule:
+    # 05:30 Africa/Casablanca (UTC+1, no daylight saving)
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish-drafts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish due drafts
+        run: python3 scripts/publish.py
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "maida-publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing due today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Publish due drafts: $(date -u +%Y-%m-%d)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue when publishing fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Publishing failed on $(date -u +%F)" \
+            --body "The daily publish job failed, so nothing was published today. No page was half-published: the job stops before the commit step.
+
+Run: $RUN_URL
+
+Fix the draft that broke it, then run the workflow by hand from the Actions tab (Publish due drafts -> Run workflow)." \
+            || echo "could not open issue"
