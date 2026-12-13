@@ -15,10 +15,10 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/honey-in-pregnancy.jpg` | Cgxl Media | https://www.pexels.com/photo/30969035/ | Pexels License |
 | `assets/articles/honey-raises-blood-sugar.jpg` | Ekaterina Belinskaya | https://www.pexels.com/photo/4921856/ | Pexels License |
 | `assets/articles/iron-causes-constipation.jpg` | Enginakyurt | https://www.pexels.com/photo/38571502/ | Pexels License |
-| `assets/articles/late-night-eating-weight.jpg` | Introspectivedsgn | https://www.pexels.com/photo/12973615/ | Pexels License |
+| `assets/articles/late-night-eating-weight.jpg` | Markus Winkler | https://www.pexels.com/photo/32457159/ | Pexels License |
 | `assets/articles/licorice-raises-blood-pressure.jpg` | Skylar Kang | https://www.pexels.com/photo/6046851/ | Pexels License |
 | `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
-| `assets/articles/milk-raises-blood-sugar.jpg` | Engin Akyurt | https://www.pexels.com/photo/1435706/ | Pexels License |
+| `assets/articles/milk-raises-blood-sugar.jpg` | Pixabay | https://www.pexels.com/photo/236010/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
@@ -35,6 +35,6 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/recipes/quinoa-chickpea-salad.jpg` | Jdgromov | https://www.pexels.com/photo/4768994/ | Pexels License |
 | `assets/recipes/shakshuka.jpg` | Oleksandr Plakhota | https://www.pexels.com/photo/30892286/ | Pexels License |
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
-| `assets/recipes/vegetable-soup-oats.jpg` | Farhad | https://www.pexels.com/photo/8738017/ | Pexels License |
+| `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
 
 Pexels License: https://www.pexels.com/license/
