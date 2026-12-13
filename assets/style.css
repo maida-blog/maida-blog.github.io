@@ -203,3 +203,5 @@ strong{font-weight:600}
 .rphoto{aspect-ratio:16/9;background:linear-gradient(135deg,#F4EEE3,#E7DFD0);border:1px solid #EAE3D6;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:20px 0 24px}
 .rphoto span{border:1px dashed #CDBFA9;color:#8C8271;padding:8px 14px;border-radius:8px;font-size:13px}
 @media (max-width:520px){.rgrid{grid-template-columns:1fr}.rbody{padding:12px 14px 16px}}
+img.rimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid #EAE3D6}
+img.rphoto{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #EAE3D6;display:block;margin:20px 0 24px}
