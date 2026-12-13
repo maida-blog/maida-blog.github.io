@@ -395,3 +395,8 @@ html[data-theme="dark"] .sresults a{color:var(--ink)}
 html[data-theme="dark"] .art-meta a{color:var(--green)}
 .sbody .achip{align-self:flex-start}
 .lead-side .sbody{align-items:flex-start}
+/* plain sand panel used when no photo meets the bar */
+.art-banner.ph{aspect-ratio:16/9;display:grid;place-items:center;padding:8%;text-align:center;
+  background:radial-gradient(120% 120% at 30% 20%,#F6EFE1 0%,#EFE6D3 45%,#E4D8C0 100%);
+  color:#4A3F31;font-family:var(--sans);font-weight:600;font-size:clamp(1rem,2.4vw,1.35rem);line-height:1.6}
+html[data-theme="dark"] .art-banner.ph{background:radial-gradient(120% 120% at 30% 20%,#241F16 0%,#1E1A13 55%,#171410 100%);color:#E8E2D4;border-color:#302D24}
