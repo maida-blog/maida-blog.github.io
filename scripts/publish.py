@@ -152,7 +152,14 @@ def main():
         if meta.get("status", "draft") != "ready":
             continue
         queued = datetime.date.fromisoformat(meta["date"])
-        if queued > today and not force:
+        slot = meta.get("time", "").strip()
+        now = datetime.datetime.now(TZ)
+        if slot and re.match(r"^\d{2}:\d{2}$", slot):
+            hh, mm = int(slot[:2]), int(slot[3:])
+            due_at = datetime.datetime.combine(queued, datetime.time(hh, mm), tzinfo=TZ)
+        else:
+            due_at = datetime.datetime.combine(queued, datetime.time(5, 30), tzinfo=TZ)
+        if due_at > now and not force:
             continue
         if len(body) < 800:
             raise SystemExit("refusing to publish %s: body too short (%d chars)" % (name, len(body)))
