@@ -36,7 +36,14 @@ def _site_root():
 
 
 SITE_ROOT = _site_root()
-SITE = "https://maida-blog.github.io"
+SITE = "https://maida-92b.pages.dev"
+
+
+def u(path):
+    """Public URL for a page file: /slug, never /slug.html (the site serves clean URLs)."""
+    if path in ("index.html", ""):
+        return SITE + "/"
+    return SITE + "/" + path[:-5] if path.endswith(".html") else SITE + "/" + path
 TZ = zoneinfo.ZoneInfo("Africa/Casablanca")
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
           "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -69,29 +76,29 @@ def build(meta, body, live):
     minutes = meta.get("minutes", "5")
     main = """<section class="art">
   <div class="wrap narrow">
-    <nav class="crumb" aria-label="مسار التصفح"><a href="index.html">الرئيسية</a> / <a href="%s">%s</a></nav>
+    <nav class="crumb" aria-label="مسار التصفح"><a href="./">الرئيسية</a> / <a href="%s">%s</a></nav>
     <header class="art-head">
       <p class="kicker">%s</p>
       <h1>%s</h1>
       <p class="dek">%s</p>
       <div class="art-meta">
-        <a href="author.html" rel="author">بنال</a><span class="dot"></span>
+        <a href="author" rel="author">بنال</a><span class="dot"></span>
         <time datetime="%s">%s</time><span class="dot"></span>
         <span>قراءة في %s دقائق</span>
       </div>
     </header>
 %s
   </div>
-</section>""" % (meta.get("category_url", "articles.html"), esc(meta.get("category", "مقالات")),
+</section>""" % (meta.get("category_url", "articles").removesuffix(".html"), esc(meta.get("category", "مقالات")),
                  esc(meta.get("category", "مقالات")), esc(meta["title"]), esc(meta.get("dek", "")),
                  day, daytxt, minutes, body)
     ld = {"@context": "https://schema.org", "@type": "Article",
           "headline": meta["title"], "description": meta.get("dek", ""),
           "datePublished": day, "dateModified": day, "inLanguage": "ar",
           "image": [SITE + "/" + meta.get("ogimage", "assets/og-default.png")],
-          "author": {"@type": "Person", "name": "بنال", "url": SITE + "/author.html"},
+          "author": {"@type": "Person", "name": "بنال", "url": u("author.html")},
           "publisher": {"@type": "Organization", "name": "مائدة", "url": SITE},
-          "mainEntityOfPage": {"@type": "WebPage", "@id": "%s/%s.html" % (SITE, slug)},
+          "mainEntityOfPage": {"@type": "WebPage", "@id": u(slug + ".html")},
           "about": {"@type": "Thing", "name": meta.get("category", "")}}
     out = (tpl.replace("{{TITLE}}", esc(meta["title"]))
               .replace("{{DEK}}", esc(meta.get("dek", "")))
@@ -106,7 +113,7 @@ def build(meta, body, live):
 def update_sitemap(slug, day, priority="0.8"):
     p = os.path.join(SITE_ROOT, "sitemap.xml")
     s = open(p, encoding="utf-8").read()
-    loc = "%s/%s.html" % (SITE, slug)
+    loc = u(slug + ".html")
     if loc in s:
         return
     entry = '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n</urlset>' % (loc, day, priority)
@@ -118,7 +125,7 @@ def update_feed(meta, slug, day):
     if not os.path.exists(p):
         return
     s = open(p, encoding="utf-8").read()
-    link = "%s/%s.html" % (SITE, slug)
+    link = u(slug + ".html")
     if link in s:
         return
     item = ('    <item><title>%s</title><link>%s</link><guid>%s</guid>'
@@ -138,9 +145,9 @@ def live_rfc(day):
 def update_home(meta, slug, day, daytxt):
     p = os.path.join(SITE_ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
-    if '"%s.html"' % slug in s:
+    if 'href="%s"' % slug in s:
         return
-    card = ('<li class="acard"><a href="%s.html">\n  <img src="%s" alt="%s" width="900" height="675" loading="lazy" decoding="async">\n'
+    card = ('<li class="acard"><a href="%s">\n  <img src="%s" alt="%s" width="900" height="675" loading="lazy" decoding="async">\n'
             '  <div class="abody"><span class="achip">%s</span><h3>%s</h3><span class="ameta"><time datetime="%s">%s</time></span></div>\n</a></li>'
             % (slug, meta.get("image", "assets/og-default.png"), esc(meta["title"]),
                esc(meta.get("category", "")), esc(meta["title"]), day, daytxt))
@@ -175,7 +182,7 @@ def article_list():
         if not t:
             continue
         img = re.search(r'<img class="art-banner"[^>]*src="([^"]+)"', h)
-        out.append({"img": img.group(1) if img else "", "file": f, "title": t.group(1).strip(),
+        out.append({"img": img.group(1) if img else "", "file": f[:-5], "title": t.group(1).strip(),
                     "dek": d.group(1).strip() if d else "",
                     "cat": c.group(1).strip() if c else "",
                     "date": dt.group(1) if dt else ""})
@@ -199,10 +206,10 @@ def rebuild_articles(per_page=40):
             % (a["file"], a["cat"], a["title"], a["dek"], a["date"]) for a in chunk)
         nav = []
         if idx > 1:
-            prev = "articles.html" if idx == 2 else "articles-%d.html" % (idx - 1)
+            prev = "articles" if idx == 2 else "articles-%d" % (idx - 1)
             nav.append('<a class="pager-prev" href="%s">الصفحة السابقة</a>' % prev)
         if idx < len(chunks):
-            nav.append('<a class="pager-next" href="articles-%d.html">الصفحة التالية</a>' % (idx + 1))
+            nav.append('<a class="pager-next" href="articles-%d">الصفحة التالية</a>' % (idx + 1))
         pager = '<nav class="pager">%s</nav>' % "".join(nav) if nav else ""
         page = base
         page = re.sub(r'<ul class="rows">.*?</ul>', '<ul class="rows">%s</ul>' % rows, page, count=1, flags=re.S)
@@ -325,7 +332,7 @@ def recipe_list():
         m = re.search(r"<h2>لماذا هي أخف</h2>\s*<ul><li>(.*?)</li>", h, re.S)
         if m:
             lighter = _text(m.group(1))
-        out.append({"file": f, "slug": f[len("recipe-"):-5], "title": _text(t.group(1)),
+        out.append({"file": f[:-5], "slug": f[len("recipe-"):-5], "title": _text(t.group(1)),
                     "dek": _text(dek.group(1)) if dek else "",
                     "img": img.group(1) if img else "", "meal": meal, "cuisine": cuisine,
                     "minutes": total, "serves": serv, "lighter": lighter,
@@ -410,7 +417,7 @@ def rebuild_recipe_strip(latest=4):
         return
     s = open(p, encoding="utf-8").read()
     cards = "\n".join(recipe_card(r, strip=True) for r in recipe_list()[:latest])
-    pat = re.compile(r'(<div class="sec-head"><h2>وصفات صحية</h2><a class="more" href="recipes.html">[^<]*</a></div>\s*<ul class="rgrid">).*?(</ul>)', re.S)
+    pat = re.compile(r'(<div class="sec-head"><h2>وصفات صحية</h2><a class="more" href="recipes(?:\.html)?">[^<]*</a></div>\s*<ul class="rgrid">).*?(</ul>)', re.S)
     if not pat.search(s):
         return
     s = pat.sub(lambda m: m.group(1) + cards + m.group(2), s, count=1)
@@ -422,7 +429,7 @@ def build_recipe(meta, body, live):
     tpl = open(RECIPE_TEMPLATE, encoding="utf-8").read()
     day = live.strftime("%Y-%m-%d")
     slug = meta["slug"]
-    url = "%s/recipe-%s.html" % (SITE, slug)
+    url = u("recipe-%s.html" % slug)
     meal = meta.get("meal", "")
     cuisine = meta.get("cuisine", "")
     prep = int(meta.get("prep", "0") or 0)
@@ -459,6 +466,26 @@ def build_recipe(meta, body, live):
                       '<meta charset="utf-8">\n<meta name="maida-published" content="%s">' % day, 1)
     return out, day
 
+
+
+def rebuild_search_index():
+    """Regenerate assets/search-index.js from the articles and recipes on disk."""
+    p = os.path.join(SITE_ROOT, "assets", "search-index.js")
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding="utf-8").read()
+    m = re.search(r"window\.MAIDA_PAGES=(\[.*?\]);", s, re.S)
+    if not m:
+        return
+    items = []
+    for a in article_list():
+        if a["title"]:
+            items.append({"u": a["file"], "t": a["title"], "d": a["dek"], "c": a["cat"]})
+    for r in recipe_list():
+        if r["title"]:
+            items.append({"u": r["file"], "t": r["title"], "d": r["dek"], "c": "وصفات"})
+    blob = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    open(p, "w", encoding="utf-8").write(s[:m.start(1)] + blob + s[m.end(1):])
 
 
 def main():
@@ -518,6 +545,7 @@ def main():
         rebuild_recipes_index()
         rebuild_recipe_categories()
         rebuild_recipe_strip()
+        rebuild_search_index()
         cap_feed()
     print(json.dumps({"published": published}, ensure_ascii=False))
 
