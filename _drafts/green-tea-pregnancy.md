@@ -7,12 +7,13 @@ category: الحمل
 category_url: category-pregnancy.html
 minutes: 4
 status: ready
-image: assets/og-default.png
+image: assets/articles/green-tea-pregnancy.jpg
 ogimage: assets/og-default.png
 series: daily
 ---
 
-<div class="art-banner ph" role="img" aria-label="لوحة بلون الرمل تحمل عنوان المقال: هل الشاي الأخضر آمن للحامل؟"><span>هل الشاي الأخضر آمن للحامل؟</span></div>
+<img class="art-banner" src="assets/articles/green-tea-pregnancy.jpg" alt="هل الشاي الأخضر آمن للحامل؟" width="900" height="675" loading="lazy" decoding="async">
+      <p class="imgcredit">الصورة: Filmy Kashif / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
       <ul><li>الجواب: كوب إلى كوبين في اليوم آمن لمعظم الحوامل، لكن الحساب كله هو حساب الكافيين، لا حساب نوع الشاي.</li><li>الهيئة الصحية البريطانية NHS تضع الحد الأعلى للحامل عند 200 مليغرام كافيين في اليوم.</li><li>كوب الشاي، أسود أو أخضر، فيه نحو 75 مليغراماً من الكافيين، أي أكثر من ثلث الحد اليومي.</li><li>فنجان القهوة سريعة التحضير نحو 100 مليغرام، والقهوة المفلترة أو من المقاهي قد تكون أكثر.</li><li>NHS تذكر أن الإفراط في الكافيين ارتبط بزيادة احتمال الإجهاض وولادة جنين ميت، ولذلك الحد موجود.</li></ul>
