@@ -406,3 +406,9 @@ html[data-theme="dark"] .art-banner.ph{background:radial-gradient(120% 120% at 3
 .disclaimer b{color:var(--ink)}
 html[data-theme="dark"] .disclaimer{background:var(--clay-tint);color:var(--ink-2)}
 html[data-theme="dark"] .disclaimer b{color:var(--ink)}
+/* ===== audit fixes 3 (2026-12-14): recipe tabs and dek in dark ===== */
+html[data-theme="dark"] .rtab{background:#1E1E17;color:var(--ink-2);border-color:#3A362B}
+html[data-theme="dark"] .rtab:hover{background:#2A2A20;color:var(--ink)}
+html[data-theme="dark"] .rtab[aria-current="page"]{background:var(--green);color:#10241B;border-color:var(--green)}
+.page p.dek{color:var(--ink-2)}
+html[data-theme="dark"] .page p.dek{color:var(--ink-2)}
