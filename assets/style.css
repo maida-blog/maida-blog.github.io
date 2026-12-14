@@ -400,3 +400,9 @@ html[data-theme="dark"] .art-meta a{color:var(--green)}
   background:radial-gradient(120% 120% at 30% 20%,#F6EFE1 0%,#EFE6D3 45%,#E4D8C0 100%);
   color:#4A3F31;font-family:var(--sans);font-weight:600;font-size:clamp(1rem,2.4vw,1.35rem);line-height:1.6}
 html[data-theme="dark"] .art-banner.ph{background:radial-gradient(120% 120% at 30% 20%,#241F16 0%,#1E1A13 55%,#171410 100%);color:#E8E2D4;border-color:#302D24}
+/* ===== audit fixes 2 (2026-12-14) ===== */
+.row .num{color:var(--muted)}
+.disclaimer{color:var(--ink-2)}
+.disclaimer b{color:var(--ink)}
+html[data-theme="dark"] .disclaimer{background:var(--clay-tint);color:var(--ink-2)}
+html[data-theme="dark"] .disclaimer b{color:var(--ink)}
