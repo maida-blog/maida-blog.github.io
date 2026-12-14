@@ -7,12 +7,12 @@ category: الضغط والقلب
 category_url: category-pressure.html
 minutes: 5
 status: ready
-image: assets/articles/salt-raises-blood-pressure.jpg
-ogimage: assets/articles/salt-raises-blood-pressure.jpg
+image: assets/articles/salt-reduction-blood-pressure.jpg
+ogimage: assets/articles/salt-reduction-blood-pressure.jpg
 series: daily
 ---
 
-<img class="art-banner" src="assets/articles/salt-raises-blood-pressure.jpg" alt="هل تقليل الملح وحده ينقص الضغط؟" width="900" height="675" loading="lazy" decoding="async">
+<img class="art-banner" src="assets/articles/salt-reduction-blood-pressure.jpg" alt="هل تقليل الملح وحده ينقص الضغط؟" width="900" height="675" loading="lazy" decoding="async">
       <p class="imgcredit">الصورة: Marek Kupiec / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
