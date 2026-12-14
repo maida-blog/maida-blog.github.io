@@ -7,12 +7,13 @@ category: الوزن
 category_url: category-weight.html
 minutes: 5
 status: ready
-image: assets/og-default.png
-ogimage: assets/og-default.png
+image: assets/articles/green-tea-weight-loss.jpg
+ogimage: assets/articles/green-tea-weight-loss.jpg
 series: daily
 ---
 
-<div class="art-banner ph" role="img" aria-label="لوحة بلون الرمل تحمل عنوان المقال: هل الشاي الأخضر ينقص الوزن؟"><span>هل الشاي الأخضر ينقص الوزن؟</span></div>
+<img class="art-banner" src="assets/articles/green-tea-weight-loss.jpg" alt="هل الشاي الأخضر ينقص الوزن؟" width="900" height="675" loading="lazy" decoding="async">
+      <p class="imgcredit">الصورة: Sóc Năng Động / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
       <ul><li>الجواب: تأثير صغير جداً، وأقل مما تَعِد به الإعلانات. الشاي الأخضر ليس حلاً لإنقاص الوزن بحد ذاته.</li><li>أكبر مراجعة منهجية، من قاعدة Cochrane، وجدت أن مستحضرات الشاي الأخضر تُنقص الوزن نقصاً صغيراً وغير دالّ إحصائياً عند من لديهم زيادة وزن، وأن هذا النقص «ليس مهماً سريرياً» على الأرجح.</li><li>الرقم: فرق مؤشر كتلة الجسم في الدراسات التي أمكن تجميعها كان -0.2 كغ/م²، بفاصل ثقة من -0.5 إلى +0.1، أي أن الأثر قد يكون صفراً.</li><li>المعهد الأمريكي للصحة التكميلية يقول إن الكاتيكين والكافيين في الشاي الأخضر «قد يكون لهما أثر متواضع على وزن الجسم»، وإن استنتاجات قاطعة لا يمكن الوصول إليها بعد.</li><li>الشاي الأخضر آمن كشراب للبالغين، لكنه يحتوي كافيين، والمستخلصات المركزة ليست مثل كوب الشاي.</li></ul>
