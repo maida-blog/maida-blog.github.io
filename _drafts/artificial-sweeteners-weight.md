@@ -7,12 +7,13 @@ category: الوزن
 category_url: category-weight.html
 minutes: 5
 status: ready
-image: assets/og-default.png
+image: assets/articles/artificial-sweeteners-weight.jpg
 ogimage: assets/og-default.png
 series: daily
 ---
 
-<div class="art-banner ph" role="img" aria-label="لوحة بلون الرمل تحمل عنوان المقال: هل المحليات الصناعية تساعد على إنقاص الوزن؟"><span>هل المحليات الصناعية تساعد على إنقاص الوزن؟</span></div>
+<img class="art-banner" src="assets/articles/artificial-sweeteners-weight.jpg" alt="هل المحليات الصناعية تساعد على إنقاص الوزن؟" width="900" height="675" loading="lazy" decoding="async">
+      <p class="imgcredit">الصورة: Ali Dashti / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
       <ul><li>الجواب: لا تُعتمد كطريقة لإنقاص الوزن. منظمة الصحة العالمية توصي صراحة بعدم استخدام المحليات غير السكرية للتحكم في الوزن.</li><li>التوصية مبنية على مراجعة منهجية وجدت أن استخدامها «لا يمنح أي فائدة طويلة المدى في تقليل دهون الجسم» عند البالغين أو الأطفال.</li><li>المراجعة نفسها أشارت إلى احتمال آثار غير مرغوبة مع الاستخدام الطويل، مثل زيادة خطر السكري من النوع الثاني وأمراض القلب والوفاة.</li><li>في المقابل، الهيئة الصحية البريطانية تقول إن المحليات المعتمدة آمنة ومقبولة كبديل عن السكر، وإنها قد تساعد في تقليل السكر في النظام الغذائي.</li><li>الخلاصة العملية: الأمان شيء، وفائدة إنقاص الوزن شيء آخر. استبدال السكر بمحلٍّ لا يخفض الوزن، لكنه قد يخفض السكر.</li></ul>
