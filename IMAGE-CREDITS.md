@@ -41,6 +41,6 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/salt-reduction-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974511/ | Pexels License |
 | `assets/articles/ramadan-fasting-diabetes.jpg` | i-SENS, USA | https://www.pexels.com/photo/17071580/ | Pexels License |
 | `assets/articles/green-tea-pregnancy.jpg` | Filmy Kashif | https://www.pexels.com/photo/36028821/ | Pexels License |
-| `assets/articles/artificial-sweeteners-weight.jpg` | Ali Dashti | https://www.pexels.com/photo/17650223/ | Pexels License |
+| `assets/articles/artificial-sweeteners-weight.jpg` | Ron Lach | https://www.pexels.com/photo/8879617/ | Pexels License |
 
 Pexels License: https://www.pexels.com/license/
