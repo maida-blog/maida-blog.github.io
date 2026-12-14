@@ -44,7 +44,10 @@ def u(path):
     if path in ("index.html", ""):
         return SITE + "/"
     return SITE + "/" + path[:-5] if path.endswith(".html") else SITE + "/" + path
-TZ = zoneinfo.ZoneInfo("Africa/Casablanca")
+# Morocco runs on UTC+1 all year except Ramadan (when it drops to UTC+0).
+# Pinned as a fixed offset on purpose: the GitHub runner's tz database resolved
+# Africa/Casablanca to UTC+0 and silently held every slot back an hour.
+TZ = datetime.timezone(datetime.timedelta(hours=1), "Africa/Casablanca")
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
           "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
