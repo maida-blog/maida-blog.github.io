@@ -20,9 +20,11 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/licorice-raises-blood-pressure.jpg` | Skylar Kang | https://www.pexels.com/photo/6046851/ | Pexels License |
 | `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
 | `assets/articles/milk-raises-blood-sugar.jpg` | Pixabay | https://www.pexels.com/photo/236010/ | Pexels License |
+| `assets/articles/oats-lower-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4725728/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
+| `assets/articles/sweet-potato-blood-sugar.jpg` | Jonathan David | https://www.pexels.com/photo/32146989/ | Pexels License |
 | `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
 | `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
 | `assets/articles/vitamin-c-iron-absorption.jpg` | Georgemorina | https://www.pexels.com/photo/38044473/ | Pexels License |
