@@ -7,13 +7,13 @@ category: السكر والدم
 category_url: category-sugar.html
 minutes: 5
 status: ready
-image: assets/articles/banana-raises-blood-pressure.jpg
-ogimage: assets/articles/banana-raises-blood-pressure.jpg
+image: assets/articles/banana-blood-sugar.jpg
+ogimage: assets/articles/banana-blood-sugar.jpg
 series: daily
 ---
 
-<img class="art-banner" src="assets/articles/banana-raises-blood-pressure.jpg" alt="هل الموز يرفع السكر؟" width="900" height="675" loading="lazy" decoding="async">
-      <p class="imgcredit">الصورة: Ata Alikate / Pexels</p>
+<img class="art-banner" src="assets/articles/banana-blood-sugar.jpg" alt="هل الموز يرفع السكر؟" width="900" height="675" loading="lazy" decoding="async">
+      <p class="imgcredit">الصورة: Atlantic Ambience / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
       <ul><li>الجواب: نعم، الموز يرفع سكر الدم، لأنه فاكهة نشوية سكرية، لكن الرفع أهدأ بكثير من الخبز الأبيض أو عصير الفاكهة.</li><li>في دراسة على مرضى سكري من النوع الثاني، كان المؤشر الجلايسيمي للموز غير الناضج 43، وللموز شديد النضج 74، بينما استجابة الخبز الأبيض كانت أعلى من الاثنين.</li><li>لكن دراسة أخرى على مراحل نضج متتالية وجدت فرقاً صغيراً بينها: الاستجابة تراوحت بين 41% و51% من استجابة الجلوكوز الصافي، أي أن النضج ليس العامل الوحيد.</li><li>الأهم من النضج هو الكمية: موزة صغيرة مع بروتين أو دهون صحية تختلف عن موزة كبيرة وحدها على معدة فارغة.</li><li>لمن لديه سكري، قياس واحد بعد الموزة يخبرك عن جسمك أكثر من أي جدول جاهز.</li></ul>
