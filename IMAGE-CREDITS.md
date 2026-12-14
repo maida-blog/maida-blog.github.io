@@ -21,6 +21,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/milk-raises-blood-sugar.jpg` | Pixabay | https://www.pexels.com/photo/236010/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
+| `assets/articles/salt-reduction-blood-pressure.jpg` | MART PRODUCTION | https://www.pexels.com/photo/8107993/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
 | `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
 | `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
