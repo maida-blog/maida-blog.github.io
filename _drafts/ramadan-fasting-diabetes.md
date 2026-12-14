@@ -1,5 +1,6 @@
 ---
 date: 2026-12-15
+time: 08:00
 slug: ramadan-fasting-diabetes
 title: هل الصيام في رمضان آمن لمرضى السكري؟
 category: السكر والدم
