@@ -8,7 +8,6 @@ on:
     - cron: '0 11 * * *'
     - cron: '0 15 * * *'
     - cron: '0 19 * * *'
-    - cron: '*/5 * * * *'  # TEMP: prove the schedule trigger fires
   workflow_dispatch:
 
 permissions:
