@@ -26,14 +26,14 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
 | `assets/articles/vitamin-c-iron-absorption.jpg` | Georgemorina | https://www.pexels.com/photo/38044473/ | Pexels License |
 | `assets/articles/warm-water-weight-loss.jpg` | Nur Tok | https://www.pexels.com/photo/28636802/ | Pexels License |
-| `assets/recipes/baked-apple-cinnamon.jpg` | Dinara Ashurova | https://www.pexels.com/photo/39886178/ | Pexels License |
+| `assets/recipes/baked-apple-cinnamon.jpg` | Dasha Klimova | https://www.pexels.com/photo/8551536/ | Pexels License |
 | `assets/recipes/chicken-tagine.jpg` | Sateesh Polkam | https://www.pexels.com/photo/18496584/ | Pexels License |
-| `assets/recipes/grilled-fish-lemon.jpg` | Alexeydemidov | https://www.pexels.com/photo/10917524/ | Pexels License |
+| `assets/recipes/grilled-fish-lemon.jpg` | Shameel mukkath | https://www.pexels.com/photo/17598319/ | Pexels License |
 | `assets/recipes/hummus-tahini.jpg` | Nadin Sh | https://www.pexels.com/photo/18674114/ | Pexels License |
 | `assets/recipes/lentil-lemon-salad.jpg` | Makafood | https://www.pexels.com/photo/8934919/ | Pexels License |
 | `assets/recipes/oat-apple-cinnamon.jpg` | Pretty_Flavours | https://www.pexels.com/photo/4382900/ | Pexels License |
 | `assets/recipes/quinoa-chickpea-salad.jpg` | Jdgromov | https://www.pexels.com/photo/4768994/ | Pexels License |
-| `assets/recipes/shakshuka.jpg` | Oleksandr Plakhota | https://www.pexels.com/photo/30892286/ | Pexels License |
+| `assets/recipes/shakshuka.jpg` | Nunun Dy | https://www.pexels.com/photo/31708382/ | Pexels License |
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
 | `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
 | `assets/articles/green-tea-weight-loss.jpg` | Sóc Năng Động | https://www.pexels.com/photo/33526960/ | Pexels License |
