@@ -32,7 +32,7 @@ jobs:
           path: queue
 
       - name: Publish due drafts
-        run: python3 scripts/publish.py --drafts-dir=queue/_drafts
+        run: python3 queue/scripts/publish.py --drafts-dir=queue/_drafts
 
       - name: Commit the site
         run: |
