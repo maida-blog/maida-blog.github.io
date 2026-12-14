@@ -36,5 +36,6 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/recipes/shakshuka.jpg` | Oleksandr Plakhota | https://www.pexels.com/photo/30892286/ | Pexels License |
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
 | `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
+| `assets/articles/green-tea-weight-loss.jpg` | Sóc Năng Động | https://www.pexels.com/photo/33526960/ | Pexels License |
 
 Pexels License: https://www.pexels.com/license/
