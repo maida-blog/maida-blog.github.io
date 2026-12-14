@@ -12,6 +12,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFTS = os.path.join(ROOT, "_drafts")  # overridden by --drafts-dir
 DONE = os.path.join(ROOT, "_published")  # kept inside the queue checkout
 TEMPLATE = os.path.join(ROOT, "_templates", "article.html")
+RECIPE_TEMPLATE = os.path.join(ROOT, "_templates", "recipe.html")
+
+
+def _site_root():
+    """The checkout the pages are written into.
+
+    The script lives on the queue branch, which the workflow checks out under
+    queue/, so the script's own directory is not the site. Prefer --site-root,
+    then a current directory that looks like the site, then the parent of the
+    queue checkout.
+    """
+    for a in sys.argv:
+        if a.startswith("--site-root="):
+            return os.path.abspath(a.split("=", 1)[1])
+    cwd = os.getcwd()
+    if os.path.exists(os.path.join(cwd, "index.html")):
+        return cwd
+    up = os.path.dirname(ROOT)
+    if os.path.exists(os.path.join(up, "index.html")):
+        return up
+    return ROOT
+
+
+SITE_ROOT = _site_root()
 SITE = "https://maida-blog.github.io"
 TZ = zoneinfo.ZoneInfo("Africa/Casablanca")
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
@@ -79,18 +103,18 @@ def build(meta, body, live):
     return out, day, daytxt
 
 
-def update_sitemap(slug, day):
-    p = os.path.join(ROOT, "sitemap.xml")
+def update_sitemap(slug, day, priority="0.8"):
+    p = os.path.join(SITE_ROOT, "sitemap.xml")
     s = open(p, encoding="utf-8").read()
     loc = "%s/%s.html" % (SITE, slug)
     if loc in s:
         return
-    entry = '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>0.8</priority></url>\n</urlset>' % (loc, day)
+    entry = '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n</urlset>' % (loc, day, priority)
     open(p, "w", encoding="utf-8").write(s.replace("</urlset>", entry))
 
 
 def update_feed(meta, slug, day):
-    p = os.path.join(ROOT, "feed.xml")
+    p = os.path.join(SITE_ROOT, "feed.xml")
     if not os.path.exists(p):
         return
     s = open(p, encoding="utf-8").read()
@@ -112,7 +136,7 @@ def live_rfc(day):
 
 
 def update_home(meta, slug, day, daytxt):
-    p = os.path.join(ROOT, "index.html")
+    p = os.path.join(SITE_ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
     if '"%s.html"' % slug in s:
         return
@@ -123,7 +147,7 @@ def update_home(meta, slug, day, daytxt):
     s = s.replace('<ul class="agrid">', '<ul class="agrid">' + card, 1)
     skip = {"index.html", "404.html", "about.html", "contact.html", "privacy.html",
             "author.html", "articles.html"}
-    total = len([f for f in os.listdir(ROOT) if f.endswith(".html") and f not in skip
+    total = len([f for f in os.listdir(SITE_ROOT) if f.endswith(".html") and f not in skip
                  and not f.startswith(("category-", "recipe", "recipes"))])
     s = re.sub(r'<span class="count">[^<]*</span>', '<span class="count">%d مقالاً</span>' % total, s, count=1)
     open(p, "w", encoding="utf-8").write(s)
@@ -138,12 +162,12 @@ ART_EXCLUDE = {"index.html", "404.html", "about.html", "contact.html", "privacy.
 def article_list():
     """Every published article page, newest first."""
     out = []
-    for f in sorted(os.listdir(ROOT)):
+    for f in sorted(os.listdir(SITE_ROOT)):
         if not f.endswith(".html") or f in ART_EXCLUDE:
             continue
         if f.startswith(("category-", "recipe", "articles-")):
             continue
-        h = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        h = open(os.path.join(SITE_ROOT, f), encoding="utf-8").read()
         t = re.search(r"<h1>(.*?)</h1>", h, re.S)
         d = re.search(r'<p class="dek">(.*?)</p>', h, re.S)
         c = re.search(r'<p class="kicker">(.*?)</p>', h, re.S)
@@ -161,7 +185,7 @@ def article_list():
 
 def rebuild_articles(per_page=40):
     """Regenerate /articles.html (and its pages) from the articles on disk."""
-    base_path = os.path.join(ROOT, "articles.html")
+    base_path = os.path.join(SITE_ROOT, "articles.html")
     if not os.path.exists(base_path):
         return
     base = open(base_path, encoding="utf-8").read()
@@ -186,12 +210,20 @@ def rebuild_articles(per_page=40):
                       '<span class="count">%d مقالاً</span>' % len(arts), page, count=1)
         page = page.replace('</section>', pager + '\n</section>', 1)
         name = "articles.html" if idx == 1 else "articles-%d.html" % idx
-        open(os.path.join(ROOT, name), "w", encoding="utf-8").write(page)
+        open(os.path.join(SITE_ROOT, name), "w", encoding="utf-8").write(page)
+
+
+def _daytxt(iso):
+    try:
+        d = datetime.date.fromisoformat(iso)
+    except Exception:
+        return iso
+    return "%d %s %d" % (d.day, MONTHS[d.month - 1], d.year)
 
 
 def rebuild_home_grid(latest=12):
     """Keep the home page grid to the newest few and send the rest to /articles.html."""
-    p = os.path.join(ROOT, "index.html")
+    p = os.path.join(SITE_ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
     hero = re.search(r'<a class="lead-main" href="([^"]+)"', s)
     hero_file = hero.group(1) if hero else None
@@ -201,7 +233,7 @@ def rebuild_home_grid(latest=12):
         '<h3>%s</h3><span class="ameta"><time datetime="%s">%s</time></span></div>\n</a></li>'
         % (a["file"],
            '<img src="%s" alt="%s" width="900" height="675" loading="lazy" decoding="async">' % (a["img"], a["title"]) if a["img"] else "",
-           a["cat"], a["title"], a["date"], a["date"]) for a in arts)
+           a["cat"], a["title"], a["date"], _daytxt(a["date"])) for a in arts)
     s = re.sub(r'<ul class="agrid">.*?</ul>', '<ul class="agrid">%s</ul>' % cards, s, count=1, flags=re.S)
     s = re.sub(r'<span class="count">[^<]*</span>',
                '<span class="count">%d مقالاً</span>' % len(article_list()), s, count=1)
@@ -209,7 +241,7 @@ def rebuild_home_grid(latest=12):
 
 
 def cap_feed(limit=50):
-    p = os.path.join(ROOT, "feed.xml")
+    p = os.path.join(SITE_ROOT, "feed.xml")
     if not os.path.exists(p):
         return
     s = open(p, encoding="utf-8").read()
@@ -219,6 +251,214 @@ def cap_feed(limit=50):
     head = s.split("<item>")[0]
     tail = s.rsplit("</item>", 1)[1]
     open(p, "w", encoding="utf-8").write(head + "".join(items[:limit]) + tail)
+
+
+# ---------------------------------------------------------------- recipes ---
+# A recipe draft carries type: recipe and publishes into the recipes section:
+# its own page, a card in the recipes index and in its meal category page, a
+# card in the home strip, a sitemap entry and a feed item. The surfaces are
+# regenerated from the recipe pages on disk, so they stay right whatever order
+# things publish in.
+
+AR_SPELLED = {1: "وصفة واحدة", 2: "وصفتان", 3: "ثلاث", 4: "أربع", 5: "خمس",
+              6: "ست", 7: "سبع", 8: "ثمان", 9: "تسع", 10: "عشر",
+              11: "إحدى عشرة", 12: "اثنتا عشرة", 13: "ثلاث عشرة", 14: "أربع عشرة",
+              15: "خمس عشرة", 16: "ست عشرة", 17: "سبع عشرة", 18: "ثماني عشرة",
+              19: "تسع عشرة", 20: "عشرون"}
+
+
+def ar_total(n):
+    """«إحدى عشرة وصفة» — a spelled count for the section intro."""
+    if n <= 0:
+        return "لا وصفات"
+    if n == 1:
+        return "وصفة واحدة"
+    if n == 2:
+        return "وصفتان"
+    if n <= 20:
+        return "%s وصفة" % AR_SPELLED[n]
+    return "%d وصفة" % n
+
+
+def ar_count(n):
+    """«وصفتان» / «9 وصفات» / «12 وصفة» — a count label for a section head."""
+    if n <= 0:
+        return "لا وصفات"
+    if n == 1:
+        return "وصفة واحدة"
+    if n == 2:
+        return "وصفتان"
+    if 3 <= n <= 10:
+        return "%d وصفات" % n
+    return "%d وصفة" % n
+
+
+def _text(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+
+
+def recipe_list():
+    """Every recipe page on the site, newest first."""
+    out = []
+    for f in sorted(os.listdir(SITE_ROOT)):
+        if not f.startswith("recipe-") or not f.endswith(".html"):
+            continue
+        h = open(os.path.join(SITE_ROOT, f), encoding="utf-8").read()
+        t = re.search(r"<h1>(.*?)</h1>", h, re.S)
+        if not t:
+            continue
+        kick = re.search(r'<p class="kicker">(.*?)</p>', h, re.S)
+        parts = [p.strip() for p in _text(kick.group(1) if kick else "").split("·")]
+        meal = parts[1] if len(parts) > 1 else ""
+        cuisine = parts[2] if len(parts) > 2 else ""
+        dek = re.search(r'<p class="dek">(.*?)</p>', h, re.S)
+        img = re.search(r'<img class="rphoto"[^>]*src="([^"]+)"', h)
+        dt = re.search(r'<meta name="maida-published" content="([^"]+)"', h)
+        meta_div = re.search(r'<div class="art-meta">(.*?)</div>', h, re.S)
+        spans = re.findall(r"<span>([^<]+)</span>", meta_div.group(1)) if meta_div else []
+        prep = spans[0] if spans else ""
+        cook = spans[1] if len(spans) > 1 else ""
+        serv = spans[2] if len(spans) > 2 else ""
+        pm, cm = re.search(r"(\d+)", prep), re.search(r"(\d+)", cook)
+        total = (int(pm.group(1)) if pm else 0) + (int(cm.group(1)) if cm else 0)
+        lighter = ""
+        m = re.search(r"<h2>لماذا هي أخف</h2>\s*<ul><li>(.*?)</li>", h, re.S)
+        if m:
+            lighter = _text(m.group(1))
+        out.append({"file": f, "slug": f[len("recipe-"):-5], "title": _text(t.group(1)),
+                    "dek": _text(dek.group(1)) if dek else "",
+                    "img": img.group(1) if img else "", "meal": meal, "cuisine": cuisine,
+                    "minutes": total, "serves": serv, "lighter": lighter,
+                    "date": dt.group(1) if dt else ""})
+    out.sort(key=lambda r: r["file"])
+    out.sort(key=lambda r: r["date"], reverse=True)
+    return out
+
+
+def _alt(rec, limit=90):
+    a = rec["title"] if not rec["dek"] else "%s — %s" % (rec["title"], rec["dek"])
+    return esc(a[:limit])
+
+
+def recipe_card(rec, strip=False):
+    meta = '<span class="rcuisine">%s</span><span>%s دقيقة</span>' % (esc(rec["cuisine"]), rec["minutes"])
+    if not strip:
+        meta += "<span>%s</span>" % esc(rec["serves"].replace(" أشخاص", ""))
+        lighter = ('\n    <p class="rlighter">%s…</p>' % esc(rec["lighter"][:110])) if rec["lighter"] else ""
+    else:
+        lighter = ""
+    return ('<li><article class="rcard"><a href="%s">\n'
+            '  <img class="rimg" src="%s" alt="%s" width="900" height="675" loading="lazy" decoding="async">\n'
+            '  <div class="rbody">\n    <h3>%s</h3>\n    <p class="rmeta2">%s</p>%s\n  </div>\n'
+            '</a></article></li>' % (rec["file"], rec["img"], _alt(rec), esc(rec["title"]), meta, lighter))
+
+
+def _fill_section(page, section, cards, count):
+    """Replace one <div class="sec-head">…</div><ul class="rgrid">…</ul> block."""
+    pat = re.compile(r'(<div class="sec-head"><h2>%s</h2><span class="count">)[^<]*(</span></div>\s*<ul class="rgrid">).*?(</ul>)'
+                     % re.escape(section), re.S)
+    new, n = pat.subn(lambda m: m.group(1) + ar_count(count) + m.group(2) + cards + m.group(3), page, count=1)
+    return new, n
+
+
+def rebuild_recipes_index():
+    """Regenerate the recipe cards and counts on /recipes.html."""
+    path = os.path.join(SITE_ROOT, "recipes.html")
+    if not os.path.exists(path):
+        return
+    s = open(path, encoding="utf-8").read()
+    recs = recipe_list()
+    savoury = [r for r in recs if r["meal"] != "حلويات"]
+    sweet = [r for r in recs if r["meal"] == "حلويات"]
+    for name, group in (("أطباق مالحة", savoury), ("حلويات خفيفة", sweet)):
+        s, _ = _fill_section(s, name, "\n".join(recipe_card(r) for r in group), len(group))
+    s = re.sub(r'(<h1>وصفات صحية</h1>\s*<p class="dek">)[^<]*(</p>)',
+               lambda m: m.group(1) + "%s من مطابخ مختلفة، بنفس طعم البيت وملح وسكر ودهن أقل. كل وصفة بمقادير بالمكيال البيتي، وخطوات مرقمة، وملاحظة تشرح ما يجعلها أخف." % ar_total(len(recs)) + m.group(2),
+               s, count=1)
+    open(path, "w", encoding="utf-8").write(s)
+
+
+def rebuild_recipe_categories():
+    """Regenerate the two recipe category pages."""
+    recs = recipe_list()
+    sav = os.path.join(SITE_ROOT, "recipes-savoury.html")
+    if os.path.exists(sav):
+        s = open(sav, encoding="utf-8").read()
+        for meal in ("فطور", "غدا", "عشا"):
+            group = [r for r in recs if r["meal"] == meal]
+            s, _ = _fill_section(s, meal, "\n".join(recipe_card(r) for r in group), len(group))
+        n_sav = len([r for r in recs if r["meal"] != "حلويات"])
+        s = re.sub(r'(<h1>أطباق مالحة</h1>\s*<p class="dek">)[^<]*(</p>)',
+                   lambda m: m.group(1) + "%s مالحة للفطور والغداء والعشاء: مغربية وشامية ومتوسطية ودولية، بملح ودهن أقل وطعم البيت نفسه." % ar_total(n_sav) + m.group(2),
+                   s, count=1)
+        open(sav, "w", encoding="utf-8").write(s)
+    swt = os.path.join(SITE_ROOT, "recipes-sweet.html")
+    if os.path.exists(swt):
+        s = open(swt, encoding="utf-8").read()
+        group = [r for r in recs if r["meal"] == "حلويات"]
+        s, _ = _fill_section(s, "حلويات خفيفة", "\n".join(recipe_card(r) for r in group), len(group))
+        s = re.sub(r'(<h1>حلويات خفيفة</h1>\s*<p class="dek">)[^<]*(</p>)',
+                   lambda m: m.group(1) + "%s خفيفة بسكر أقل: حلويات البيت نفسها بمقادير أوضح وحصة معروفة." % ar_total(len(group)) + m.group(2),
+                   s, count=1)
+        open(swt, "w", encoding="utf-8").write(s)
+
+
+def rebuild_recipe_strip(latest=4):
+    """Keep the home page recipe strip to the newest few."""
+    p = os.path.join(SITE_ROOT, "index.html")
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding="utf-8").read()
+    cards = "\n".join(recipe_card(r, strip=True) for r in recipe_list()[:latest])
+    pat = re.compile(r'(<div class="sec-head"><h2>وصفات صحية</h2><a class="more" href="recipes.html">[^<]*</a></div>\s*<ul class="rgrid">).*?(</ul>)', re.S)
+    if not pat.search(s):
+        return
+    s = pat.sub(lambda m: m.group(1) + cards + m.group(2), s, count=1)
+    open(p, "w", encoding="utf-8").write(s)
+
+
+def build_recipe(meta, body, live):
+    """Render one recipe page from _templates/recipe.html."""
+    tpl = open(RECIPE_TEMPLATE, encoding="utf-8").read()
+    day = live.strftime("%Y-%m-%d")
+    slug = meta["slug"]
+    url = "%s/recipe-%s.html" % (SITE, slug)
+    meal = meta.get("meal", "")
+    cuisine = meta.get("cuisine", "")
+    prep = int(meta.get("prep", "0") or 0)
+    cook = int(meta.get("cook", "0") or 0)
+    serves = meta.get("serves", "")
+    meta_spans = ["<span>وقت التحضير %d دقائق</span>" % prep,
+                  "<span>%s</span>" % ("الطهي %d دقيقة" % cook if cook else "الطهي بلا طهي"),
+                  "<span>تكفي %s أشخاص</span>" % serves]
+    others = [r for r in recipe_list() if r["slug"] != slug]
+    others.sort(key=lambda r: (r["meal"] != meal, r["date"]))
+    related = "".join('<a class="rel" href="%s"><span class="r-cat">%s</span><span class="r-t">%s</span></a>'
+                      % (r["file"], esc(r["meal"]), esc(r["title"])) for r in others[:2])
+    ld = {"@context": "https://schema.org", "@type": "Recipe", "name": meta["title"],
+          "description": meta.get("desc", meta.get("dek", "")), "inLanguage": "ar",
+          "recipeCategory": meal, "recipeYield": "تكفي %s أشخاص" % serves,
+          "prepTime": "PT%dM" % prep, "cookTime": "PT%dM" % cook,
+          "author": {"@type": "Organization", "name": "مائدة"},
+          "image": [SITE + "/" + meta.get("photo", "assets/og-default.png")],
+          "mainEntityOfPage": {"@type": "WebPage", "@id": url}}
+    out = (tpl.replace("{{TITLE}}", esc(meta["title"]))
+              .replace("{{SHORT}}", esc(meta.get("short", meal)))
+              .replace("{{DESC}}", esc(meta.get("desc", meta.get("dek", ""))))
+              .replace("{{URL}}", url)
+              .replace("{{JSONLD}}", '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False))
+              .replace("{{KICKER}}", esc("وصفات صحية · %s · %s" % (meal, cuisine)))
+              .replace("{{DEK}}", esc(meta.get("dek", "")))
+              .replace("{{META}}", "".join(meta_spans))
+              .replace("{{PHOTO}}", meta.get("photo", ""))
+              .replace("{{ALT}}", esc(meta["title"]))
+              .replace("{{CREDIT}}", esc(meta.get("credit", "")))
+              .replace("{{BODY}}", body)
+              .replace("{{RELATED}}", related))
+    out = out.replace('<meta charset="utf-8">',
+                      '<meta charset="utf-8">\n<meta name="maida-published" content="%s">' % day, 1)
+    return out, day
+
 
 
 def main():
@@ -259,16 +499,25 @@ def main():
         if len(body) < 800:
             raise SystemExit("refusing to publish %s: body too short (%d chars)" % (name, len(body)))
         live = today
-        page, day, daytxt = build(meta, body, live)
-        open(os.path.join(ROOT, meta["slug"] + ".html"), "w", encoding="utf-8").write(page)
-        update_sitemap(meta["slug"], day)
-        update_feed(meta, meta["slug"], day)
-        update_home(meta, meta["slug"], day, daytxt)
+        if meta.get("type", "").strip() == "recipe":
+            page, day = build_recipe(meta, body, live)
+            open(os.path.join(SITE_ROOT, "recipe-%s.html" % meta["slug"]), "w", encoding="utf-8").write(page)
+            update_sitemap("recipe-%s" % meta["slug"], day, "0.6")
+            update_feed(meta, "recipe-%s" % meta["slug"], day)
+        else:
+            page, day, daytxt = build(meta, body, live)
+            open(os.path.join(SITE_ROOT, meta["slug"] + ".html"), "w", encoding="utf-8").write(page)
+            update_sitemap(meta["slug"], day)
+            update_feed(meta, meta["slug"], day)
+            update_home(meta, meta["slug"], day, daytxt)
         shutil.move(path, os.path.join(DONE, name))
         published.append((meta["slug"], day))
     if published:
         rebuild_articles()
         rebuild_home_grid()
+        rebuild_recipes_index()
+        rebuild_recipe_categories()
+        rebuild_recipe_strip()
         cap_feed()
     print(json.dumps({"published": published}, ensure_ascii=False))
 
