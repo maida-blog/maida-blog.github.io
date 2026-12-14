@@ -66,6 +66,11 @@ def parse(path):
     return meta, m.group(2).strip()
 
 
+def clean_links(html):
+    """Drafts sometimes carry .html links; the site serves clean URLs, so strip them."""
+    return re.sub(r'href="([a-z0-9\-]+)\.html"', r'href="\1"', html)
+
+
 def esc(s):
     return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
              .replace('"', "&quot;"))
@@ -94,7 +99,7 @@ def build(meta, body, live):
   </div>
 </section>""" % (meta.get("category_url", "articles").removesuffix(".html"), esc(meta.get("category", "مقالات")),
                  esc(meta.get("category", "مقالات")), esc(meta["title"]), esc(meta.get("dek", "")),
-                 day, daytxt, minutes, body)
+                 day, daytxt, minutes, clean_links(body))
     ld = {"@context": "https://schema.org", "@type": "Article",
           "headline": meta["title"], "description": meta.get("dek", ""),
           "datePublished": day, "dateModified": day, "inLanguage": "ar",
