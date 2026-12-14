@@ -37,5 +37,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
 | `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
 | `assets/articles/green-tea-weight-loss.jpg` | Sóc Năng Động | https://www.pexels.com/photo/33526960/ | Pexels License |
+| `assets/articles/banana-blood-sugar.jpg` | Atlantic Ambience | https://www.pexels.com/photo/11450667/ | Pexels License |
+| `assets/articles/salt-reduction-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974511/ | Pexels License |
 
 Pexels License: https://www.pexels.com/license/
