@@ -12,6 +12,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/coffee-raises-blood-pressure.jpg` | Shyam Mishra | https://www.pexels.com/photo/13523793/ | Pexels License |
 | `assets/articles/dates-raise-blood-sugar.jpg` | Valeriya | https://www.pexels.com/photo/15913420/ | Pexels License |
 | `assets/articles/eggs-raise-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4110225/ | Pexels License |
+| `assets/articles/garlic-blood-pressure.jpg` | Mateusz Feliksik | https://www.pexels.com/photo/11789740/ | Pexels License |
 | `assets/articles/honey-in-pregnancy.jpg` | Cgxl Media | https://www.pexels.com/photo/30969035/ | Pexels License |
 | `assets/articles/honey-raises-blood-sugar.jpg` | Ekaterina Belinskaya | https://www.pexels.com/photo/4921856/ | Pexels License |
 | `assets/articles/iron-causes-constipation.jpg` | Enginakyurt | https://www.pexels.com/photo/38571502/ | Pexels License |
