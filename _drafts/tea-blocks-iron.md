@@ -7,12 +7,13 @@ category: الحديد
 category_url: category-iron.html
 minutes: 5
 status: ready
-image: assets/og-default.png
+image: assets/articles/tea-blocks-iron.jpg
 ogimage: assets/og-default.png
 series: daily
 ---
 
-<div class="art-banner ph" role="img" aria-label="لوحة بلون الرمل تحمل عنوان المقال: هل الشاي يمنع امتصاص الحديد؟"><span>هل الشاي يمنع امتصاص الحديد؟</span></div>
+<img class="art-banner" src="assets/articles/tea-blocks-iron.jpg" alt="هل الشاي يمنع امتصاص الحديد؟" width="900" height="675" loading="lazy" decoding="async">
+      <p class="imgcredit">الصورة: Hasan Albari / Pexels</p>
     <div class="answer">
       <h2>الجواب باختصار</h2>
       <ul><li>الجواب: نعم، الشاي يقلّل امتصاص الحديد من الطعام النباتي (الحديد غير الهيمي)، لكن الأثر في النظام الغذائي المتنوع محدود عند معظم الناس.</li><li>مركز الصحة الأمريكي NIH يذكر أن البوليفينولات في بعض الأطعمة والمشروبات تُقلّل امتصاص الحديد، بينما يزيد فيتامين C واللحوم والدواجن والأسماك الامتصاص.</li><li>نسبة الامتصاص المعتادة: 14% إلى 18% من النظام المختلط، و5% إلى 12% من النظام النباتي، بحسب المركز نفسه.</li><li>المهم: المصدر يقول إن أثر المعزّزات والمثبّطات «يخفّف» في النظام الغذائي المعتاد، فلا أثر كبير على حالة الحديد عند معظم الناس.</li><li>الأثر يصبح مهماً عند من لديه نقص حديد أو نظام نباتي ضيق أو احتياج مرتفع، كالحمل والدورة الغزيرة.</li></ul>
