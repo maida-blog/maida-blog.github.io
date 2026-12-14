@@ -522,6 +522,7 @@ def main():
         else:
             due_at = datetime.datetime.combine(queued, datetime.time(5, 30), tzinfo=TZ)
         if due_at > now and not force:
+            print(json.dumps({"not_due": name, "due_at": due_at.isoformat(), "now": now.isoformat()}, ensure_ascii=False))
             continue
         if len(body) < 800:
             raise SystemExit("refusing to publish %s: body too short (%d chars)" % (name, len(body)))
