@@ -24,6 +24,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/milk-raises-blood-sugar.jpg` | Pixabay | https://www.pexels.com/photo/236010/ | Pexels License |
 | `assets/articles/oats-lower-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4725728/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
+| `assets/articles/pregnancy-iron-supplement.jpg` | MART PRODUCTION | https://www.pexels.com/photo/8108209/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
 | `assets/articles/sweet-potato-blood-sugar.jpg` | Jonathan David | https://www.pexels.com/photo/32146989/ | Pexels License |
