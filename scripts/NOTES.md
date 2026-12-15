@@ -32,3 +32,9 @@ The check: list the `<h1>` of every article on main, normalise the Arabic (drop 
 ## The publishing plan sheet is part of publishing
 
 The plan lives in the Google Sheet «خطة النشر — مائدة», id 14VYKJbbWNYafhv_VKLYaVKdwFrr-pXeNvTh2yEEYQOY. After each slot goes live, its row's status becomes «نُشر», and a piece written but not yet published is «مكتوب — في الانتظار». If the sheet and the site disagree, he is the one who notices, so the update happens at publishing time, not as a cleanup job later.
+
+## Every push to drafts runs the header check
+
+`scripts/check_drafts.py` validates every draft's header: the frontmatter block is present and closed, the required keys exist, the date is a real YYYY-MM-DD, `time` is HH:MM, `status` is ready or draft, the slug matches the filename, a ready draft's body is long enough, and a recipe has a photo while an article has a category. The workflow `.github/workflows/check-drafts.yml` runs it on every push to the drafts branch, so a malformed header cannot reach the queue and stop the scheduled publisher before it publishes anything.
+
+On 15 December 2026 one broken header did exactly that: the 16:00 slot was missed and the publish job failed. The check exists so it cannot happen again. Run it locally too, before pushing: `python3 scripts/check_drafts.py`.
