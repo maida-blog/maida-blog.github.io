@@ -6,6 +6,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 
 | File | Photographer | Source | License |
 |---|---|---|---|
+| `assets/articles/apple-cider-vinegar-weight.jpg` | olia danilevich | https://www.pexels.com/photo/5471920/ | Pexels License |
 | `assets/articles/banana-raises-blood-pressure.jpg` | Ata Alikate | https://www.pexels.com/photo/32857517/ | Pexels License |
 | `assets/articles/cinnamon-lowers-blood-sugar.jpg` | Qwirkiandco | https://www.pexels.com/photo/14381804/ | Pexels License |
 | `assets/articles/coffee-in-pregnancy.jpg` | Yankrukov | https://www.pexels.com/photo/7156581/ | Pexels License |
