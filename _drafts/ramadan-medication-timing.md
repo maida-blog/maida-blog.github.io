@@ -1,5 +1,6 @@
 ---
 date: 2026-12-18
+time: 08:00
 slug: ramadan-medication-timing
 title: الأدوية في رمضان: كيف تنظم توقيت الجرعات
 category: السكر والدم
