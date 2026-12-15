@@ -1,5 +1,16 @@
 ---
-
+date: 2026-12-18
+time: 12:00
+slug: apple-cider-vinegar-weight
+title: هل خل التفاح ينقص الوزن؟
+category: الوزن
+category_url: category-weight.html
+minutes: 6
+status: ready
+image: assets/articles/apple-cider-vinegar-weight.jpg
+ogimage: assets/articles/apple-cider-vinegar-weight.jpg
+series: daily
+---
 <img class="art-banner" src="assets/articles/apple-cider-vinegar-weight.jpg" alt="هل خل التفاح ينقص الوزن؟" width="900" height="675" loading="lazy" decoding="async">
       <p class="imgcredit">الصورة: olia danilevich / Pexels</p>
     <div class="answer">
