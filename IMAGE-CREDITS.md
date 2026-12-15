@@ -27,6 +27,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/pregnancy-iron-supplement.jpg` | MART PRODUCTION | https://www.pexels.com/photo/8108209/ | Pexels License |
 | `assets/articles/rice-raises-blood-sugar.jpg` | jx588 | https://www.pexels.com/photo/14518996/ | Pexels License |
 | `assets/articles/salt-raises-blood-pressure.jpg` | Marek Kupiec | https://www.pexels.com/photo/9974508/ | Pexels License |
+| `assets/articles/sleep-blood-pressure.jpg` | Damian Apanasowicz | https://www.pexels.com/photo/4185554/ | Pexels License |
 | `assets/articles/sweet-potato-blood-sugar.jpg` | Jonathan David | https://www.pexels.com/photo/32146989/ | Pexels License |
 | `assets/articles/tea-blocks-iron.jpg` | Golboo | https://www.pexels.com/photo/35395714/ | Pexels License |
 | `assets/articles/tuna-in-pregnancy.jpg` | Towfiqu Barbhuiya | https://www.pexels.com/photo/14426299/ | Pexels License |
