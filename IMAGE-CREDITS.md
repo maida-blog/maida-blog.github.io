@@ -22,6 +22,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/licorice-raises-blood-pressure.jpg` | Skylar Kang | https://www.pexels.com/photo/6046851/ | Pexels License |
 | `assets/articles/milk-blocks-iron.jpg` | Ivan S | https://www.pexels.com/photo/7118903/ | Pexels License |
 | `assets/articles/milk-raises-blood-sugar.jpg` | Pixabay | https://www.pexels.com/photo/236010/ | Pexels License |
+| `assets/articles/nuts-cholesterol.jpg` | Jess Loiterton | https://www.pexels.com/photo/5507657/ | Pexels License |
 | `assets/articles/oats-lower-cholesterol.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/4725728/ | Pexels License |
 | `assets/articles/oats-raise-blood-sugar.jpg` | Nadin Sh | https://www.pexels.com/photo/17780268/ | Pexels License |
 | `assets/articles/pregnancy-iron-supplement.jpg` | MART PRODUCTION | https://www.pexels.com/photo/8108209/ | Pexels License |
