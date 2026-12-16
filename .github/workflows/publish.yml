@@ -1,13 +1,18 @@
 name: Publish due drafts
 
+# Slots are 08:00, 12:00, 16:00 and 20:00 Africa/Casablanca (UTC+1, no daylight
+# saving) = 07:00, 11:00, 15:00 and 19:00 UTC.
+#
+# Why every ten minutes instead of four times a day: GitHub's scheduler on a
+# public repo delivers scheduled runs late by 50 to 90 minutes, and sometimes
+# drops a slot completely. Four triggers a day therefore missed slots or
+# published them an hour late. With a trigger every ten minutes, whichever run
+# GitHub actually delivers after a slot picks the draft up within minutes. The
+# publisher itself decides what is due (draft status ready and its slot time
+# passed), so extra runs publish nothing and are cheap.
 on:
   schedule:
-    # Four slots a day in Africa/Casablanca (UTC+1, no daylight saving):
-    # 08:00, 12:00, 16:00, 20:00 local = 07:00, 11:00, 15:00, 19:00 UTC
-    - cron: '0 7 * * *'
-    - cron: '0 11 * * *'
-    - cron: '0 15 * * *'
-    - cron: '0 19 * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +37,7 @@ jobs:
           path: queue
 
       - name: Publish due drafts
-        run: python3 queue/scripts/publish.py --drafts-dir=queue/_drafts
+        run: python3 queue/scripts/publish.py --drafts-dir=queue/_drafts | tee /tmp/publish.json
 
       - name: Commit the site
         run: |
@@ -42,7 +47,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing due today."
           else
-            git commit -m "Publish due drafts: $(date -u +%Y-%m-%d)"
+            git commit -m "Publish due drafts: $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
 
@@ -55,9 +60,48 @@ jobs:
           if git diff --cached --quiet; then
             echo "Queue unchanged."
           else
-            git commit -m "Mark published: $(date -u +%Y-%m-%d)"
+            git commit -m "Mark published: $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+
+      - name: Verify the new pages are live
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+
+          published = []
+          try:
+              lines = open("/tmp/publish.json", encoding="utf-8").read().splitlines()
+          except FileNotFoundError:
+              lines = []
+          for line in lines:
+              try:
+                  published += json.loads(line).get("published", [])
+              except Exception:
+                  pass
+          if not published:
+              print("nothing published this run")
+              raise SystemExit(0)
+
+          dead = []
+          for slug, day in published:
+              url = "https://maida-92b.pages.dev/" + slug
+              live = False
+              for attempt in range(20):
+                  try:
+                      with urllib.request.urlopen(url, timeout=20) as r:
+                          if r.status == 200:
+                              live = True
+                              break
+                  except Exception:
+                      pass
+                  time.sleep(15)
+              print("%s %s" % (url, "200" if live else "NOT LIVE"))
+              if not live:
+                  dead.append(url)
+          if dead:
+              raise SystemExit("published but not live: " + ", ".join(dead))
+          PY
 
       - name: Open an issue when publishing fails
         if: failure()
@@ -65,4 +109,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue create --title "Publishing failed on $(date -u +%F)" --body "The daily publish job failed, so nothing was published today. No page was half-published: the job stops before the commit step. Run: $RUN_URL" || echo "could not open issue"
+          gh issue create --title "Publishing failed on $(date -u +%F)" --body "The publish job failed, so a slot may have been missed or a page may not be live. No page is left half-published: the job stops before the commit step, and the verify step only reports. Run: $RUN_URL" || echo "could not open issue"
