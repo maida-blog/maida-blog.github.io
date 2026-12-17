@@ -46,6 +46,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/ginger-in-pregnancy.jpg` | Engin Akyurt | https://www.pexels.com/photo/10112135/ | Pexels License |
 | `assets/articles/iron-empty-stomach.jpg` | Tara Winstead | https://www.pexels.com/photo/7722654/ | Pexels License |
 | `assets/articles/ramadan-medication-timing.jpg` | Etatics Inc. | https://www.pexels.com/photo/12585201/ | Pexels License |
+| `assets/articles/winter-fasting-dehydration.jpg` | cottonbro studio | https://www.pexels.com/photo/7402619/ | Pexels License |
 | `assets/recipes/shakshuka.jpg` | Nunun Dy | https://www.pexels.com/photo/31708382/ | Pexels License |
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
 | `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
