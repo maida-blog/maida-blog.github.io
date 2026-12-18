@@ -3,16 +3,17 @@ name: Publish due drafts
 # Slots are 08:00, 12:00, 16:00 and 20:00 Africa/Casablanca (UTC+1, no daylight
 # saving) = 07:00, 11:00, 15:00 and 19:00 UTC.
 #
-# Why every ten minutes instead of four times a day: GitHub's scheduler on a
-# public repo delivers scheduled runs late by 50 to 90 minutes, and sometimes
-# drops a slot completely. Four triggers a day therefore missed slots or
-# published them an hour late. With a trigger every ten minutes, whichever run
-# GitHub actually delivers after a slot picks the draft up within minutes. The
-# publisher itself decides what is due (draft status ready and its slot time
-# passed), so extra runs publish nothing and are cheap.
+# Why five past the slot and not on the hour: GitHub's scheduler on a public
+# repo delivers scheduled runs late, and often delivers a trigger from before
+# the slot, so a run at :00 or earlier published nothing and the slot then
+# waited for the next run, which could be an hour away. Triggers now fire at
+# :05, :25 and :45 of each slot hour, so every delivered run is at or after the
+# slot it serves. The publisher also treats a draft as due up to 15 minutes
+# before its slot (EARLY_MINUTES in publish.py), so a run that lands just before
+# the slot still publishes it.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '5,25,45 7,11,15,19 * * *'
   workflow_dispatch:
 
 permissions:
