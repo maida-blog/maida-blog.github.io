@@ -48,6 +48,7 @@ def u(path):
 # Pinned as a fixed offset on purpose: the GitHub runner's tz database resolved
 # Africa/Casablanca to UTC+0 and silently held every slot back an hour.
 TZ = datetime.timezone(datetime.timedelta(hours=1), "Africa/Casablanca")
+EARLY_MINUTES = 15  # publish a slot at most this many minutes before its time
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
           "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -529,7 +530,11 @@ def main():
             due_at = datetime.datetime.combine(queued, datetime.time(hh, mm), tzinfo=TZ)
         else:
             due_at = datetime.datetime.combine(queued, datetime.time(5, 30), tzinfo=TZ)
-        if due_at > now and not force:
+        # A piece may go live up to EARLY_MINUTES before its slot. GitHub's
+        # scheduler delivers runs whenever it likes, often minutes before the
+        # slot rather than after it; without this window such a run publishes
+        # nothing and the slot waits for the next run, which can be an hour.
+        if due_at > now + datetime.timedelta(minutes=EARLY_MINUTES) and not force:
             print(json.dumps({"not_due": name, "due_at": due_at.isoformat(), "now": now.isoformat()}, ensure_ascii=False))
             continue
         if len(body) < 800:

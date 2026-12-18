@@ -38,3 +38,17 @@ The plan lives in the Google Sheet «خطة النشر — مائدة», id 14VY
 `scripts/check_drafts.py` validates every draft's header: the frontmatter block is present and closed, the required keys exist, the date is a real YYYY-MM-DD, `time` is HH:MM, `status` is ready or draft, the slug matches the filename, a ready draft's body is long enough, and a recipe has a photo while an article has a category. The workflow `.github/workflows/check-drafts.yml` runs it on every push to the drafts branch, so a malformed header cannot reach the queue and stop the scheduled publisher before it publishes anything.
 
 On 15 December 2026 one broken header did exactly that: the 16:00 slot was missed and the publish job failed. The check exists so it cannot happen again. Run it locally too, before pushing: `python3 scripts/check_drafts.py`.
+
+## Slot timing: triggers after the slot, and a 15-minute early window
+
+GitHub delivers scheduled runs late and sometimes delivers a trigger from
+before the slot, so a run at :00 published nothing and the slot waited for the
+next run. Two changes fix that:
+
+- the crons fire at :05, :25 and :45 of each slot hour (07, 11, 15, 19 UTC), so
+  a delivered run is always at or after the slot it serves;
+- `publish.py` treats a draft as due up to `EARLY_MINUTES` (15) before its slot,
+  so a run that lands a few minutes early still publishes it.
+
+Both numbers belong together: if you change the crons, check EARLY_MINUTES still
+covers the gap between a trigger and the slot.
