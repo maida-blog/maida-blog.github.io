@@ -77,3 +77,4 @@ Pexels License: https://www.pexels.com/license/
 | `assets/articles/hair-dye-pregnancy.jpg` | Nataliya Vaitkevich | https://www.pexels.com/photo/8468142/ | Pexels License |
 | `assets/articles/ginger-blood-sugar.jpg` | Alyona Nagel | https://www.pexels.com/photo/41545871/ | Pexels License |
 | `assets/articles/pomegranate-blood-pressure.jpg` | Tamanna Rumee | https://www.pexels.com/photo/7957000/ | Pexels License |
+| `assets/articles/spinach-iron.jpg` | Victoria Bowers | https://www.pexels.com/photo/10487663/ | Pexels License |
