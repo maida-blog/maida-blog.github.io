@@ -70,3 +70,4 @@ Pexels License: https://www.pexels.com/license/
 | `assets/articles/calcium-iron.jpg` | Jamie Saw | https://www.pexels.com/photo/12984540/ | Pexels License |
 | `assets/articles/turmeric-blood-sugar.jpg` | Towfiqu barbhuiya | https://www.pexels.com/photo/15623115/ | Pexels License |
 | `assets/articles/beetroot-blood-pressure.jpg` | Eva Bronzini | https://www.pexels.com/photo/5758605/ | Pexels License |
+| `assets/recipes/harira-light.jpg` | Rahul Sonawane | https://www.pexels.com/photo/17200447/ | Pexels License |
