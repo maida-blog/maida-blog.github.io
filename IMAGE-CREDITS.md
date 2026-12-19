@@ -71,3 +71,5 @@ Pexels License: https://www.pexels.com/license/
 | `assets/articles/turmeric-blood-sugar.jpg` | Towfiqu barbhuiya | https://www.pexels.com/photo/15623115/ | Pexels License |
 | `assets/articles/beetroot-blood-pressure.jpg` | Eva Bronzini | https://www.pexels.com/photo/5758605/ | Pexels License |
 | `assets/recipes/harira-light.jpg` | Rahul Sonawane | https://www.pexels.com/photo/17200447/ | Pexels License |
+| `assets/articles/cinnamon-weight-loss.jpg` | Rita Lakewood | https://www.pexels.com/photo/10369972/ | Pexels License |
+| `assets/articles/cinnamon-in-pregnancy.jpg` | kaboompics | https://www.pexels.com/photo/4199097/ | Pexels License |
