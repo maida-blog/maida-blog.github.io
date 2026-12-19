@@ -52,6 +52,7 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/articles/coffee-blood-sugar.jpg` | Jessica Lewis | https://www.pexels.com/photo/4200822/ | Pexels License |
 | `assets/articles/lemon-weight-loss.jpg` | Unaizat Abdulgamidova | https://www.pexels.com/photo/10344149/ | Pexels License |
 | `assets/articles/eggs-iron-absorption.jpg` | FOX | https://www.pexels.com/photo/29731795/ | Pexels License |
+| `assets/articles/chamomile-in-pregnancy.jpg` | hello aesthe | https://www.pexels.com/photo/8115976/ | Pexels License |
 | `assets/recipes/shakshuka.jpg` | Nunun Dy | https://www.pexels.com/photo/31708382/ | Pexels License |
 | `assets/recipes/stuffed-dates-almond.jpg` | Anntarazevich | https://www.pexels.com/photo/8712905/ | Pexels License |
 | `assets/recipes/vegetable-soup-oats.jpg` | Nadin Sh | https://www.pexels.com/photo/17402671/ | Pexels License |
