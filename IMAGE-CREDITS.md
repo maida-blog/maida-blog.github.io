@@ -66,3 +66,5 @@ All photographs on this site come from Pexels under the Pexels License: free for
 | `assets/recipes/couscous-vegetables.jpg` | Layla Azeroual | https://www.pexels.com/photo/29594950/ | Pexels License |
 
 Pexels License: https://www.pexels.com/license/
+| `assets/articles/caffeine-pregnancy.jpg` | Begüm Arıcı | https://www.pexels.com/photo/19353368/ | Pexels License |
+| `assets/articles/calcium-iron.jpg` | Jamie Saw | https://www.pexels.com/photo/12984540/ | Pexels License |
