@@ -73,3 +73,4 @@ Pexels License: https://www.pexels.com/license/
 | `assets/recipes/harira-light.jpg` | Rahul Sonawane | https://www.pexels.com/photo/17200447/ | Pexels License |
 | `assets/articles/cinnamon-weight-loss.jpg` | Rita Lakewood | https://www.pexels.com/photo/10369972/ | Pexels License |
 | `assets/articles/cinnamon-in-pregnancy.jpg` | kaboompics | https://www.pexels.com/photo/4199097/ | Pexels License |
+| `assets/recipes/white-bean-lemon-salad.jpg` | Shameel mukkath | https://www.pexels.com/photo/5191847/ | Pexels License |
