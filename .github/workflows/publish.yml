@@ -89,20 +89,29 @@ jobs:
               print("nothing published this run")
               raise SystemExit(0)
 
-          dead = []
-          for slug, day in published:
-              url = "https://maida-92b.pages.dev/" + slug
-              live = False
+          def is_live(url):
               for attempt in range(20):
                   try:
                       req = urllib.request.Request(url, headers={"User-Agent": UA})
                       with urllib.request.urlopen(req, timeout=20) as r:
                           if r.status == 200:
-                              live = True
-                              break
+                              return True
                   except Exception:
                       pass
                   time.sleep(15)
+              return False
+
+          dead = []
+          for slug, day in published:
+              # Recipes publish at /recipe-<slug>, articles at /<slug>.
+              base = "https://maida-92b.pages.dev/"
+              url = base + slug
+              live = is_live(url)
+              if not live and not slug.startswith("recipe-"):
+                  alt = base + "recipe-" + slug
+                  if is_live(alt):
+                      live = True
+                      url = alt
               print("%s %s" % (url, "200" if live else "NOT LIVE"))
               if not live:
                   dead.append(url)
