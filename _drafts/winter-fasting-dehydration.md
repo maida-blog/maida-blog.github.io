@@ -1,5 +1,5 @@
 ---
-date: 2026-12-22
+date: 2026-12-20
 time: 08:00
 slug: winter-fasting-dehydration
 title: الجفاف في صيام الشتاء

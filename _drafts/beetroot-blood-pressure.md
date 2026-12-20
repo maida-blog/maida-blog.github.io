@@ -1,5 +1,5 @@
 ---
-date: 2026-12-21
+date: 2026-12-27
 time: 20:00
 slug: beetroot-blood-pressure
 title: هل البنجر يخفض الضغط؟
