@@ -40,3 +40,5 @@ All photographs on this site come from Pexels under the Pexels License: free for
 Pexels License: https://www.pexels.com/license/
 
 - iftar-without-sluggishness.jpg — Meruyert Gonullu / Pexels — https://www.pexels.com/photo/plate-of-dried-dates-7469433/
+
+- caffeine-headache-ramadan.jpg — Christopher Welsch Leveroni / Pexels — https://www.pexels.com/photo/minimalist-black-coffee-in-white-cup-on-wooden-table-32013898/
