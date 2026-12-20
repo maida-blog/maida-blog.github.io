@@ -45,4 +45,4 @@ Pexels License: https://www.pexels.com/license/
 
 - ramadan-weight-gain.jpg — SHVETS production / Pexels — https://www.pexels.com/photo/pink-weighing-scale-on-a-white-surface-6975463/
 
-- pregnancy-breastfeeding-ramadan.jpg — cottonbro studio / Pexels — https://www.pexels.com/photo/pregnant-woman-in-white-dress-near-a-window-5853183/
+- pregnancy-breastfeeding-ramadan.jpg — Ousto Studio / Pexels — https://www.pexels.com/photo/smiling-pregnant-woman-in-pastel-hijab-33595941/
