@@ -79,3 +79,6 @@ Pexels License: https://www.pexels.com/license/
 | `assets/articles/pomegranate-blood-pressure.jpg` | Tamanna Rumee | https://www.pexels.com/photo/7957000/ | Pexels License |
 | `assets/articles/spinach-iron.jpg` | Victoria Bowers | https://www.pexels.com/photo/10487663/ | Pexels License |
 | `assets/articles/apple-cider-vinegar-blood-sugar.jpg` | Jamie Saw | https://www.pexels.com/photo/12999924/ | Pexels License |
+
+| `assets/articles/does-potassium-lower-blood-pressure.jpg` | İbrahim Erkan Bayram | https://www.pexels.com/photo/37182860/ | Pexels License |
+| `assets/articles/does-magnesium-lower-blood-pressure.jpg` | Markus Winkler | https://www.pexels.com/photo/4397851/ | Pexels License |
